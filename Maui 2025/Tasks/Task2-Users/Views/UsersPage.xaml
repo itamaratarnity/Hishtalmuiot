@@ -89,8 +89,7 @@
                                         BackgroundColor="#f0f0f0"
                                         VerticalOptions="Center">
                                         <Image
-                                             Source="{Binding ImageBase64, 
-                                                              Converter={StaticResource Base64ToImageSourceConverter}}"
+                                            Source="{Binding ImageBase64, Converter={StaticResource Base64ToImageSourceConverter}}" 
                                              Aspect="AspectFill"
                                              WidthRequest="44"
                                              HeightRequest="44"

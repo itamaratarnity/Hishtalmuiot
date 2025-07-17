@@ -7,25 +7,29 @@ using System.Threading.Tasks;
 
 namespace Task2.Converters
 {
-    public class Base64ToImageSourceConverter
+    public class Base64ToImageSourceConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (value is string base64 && !string.IsNullOrEmpty(base64))
+            if (value is not string base64 || string.IsNullOrWhiteSpace(base64))
+                return null;
+
+            try
             {
-                try
-                {
-                    byte[] imageBytes = System.Convert.FromBase64String(base64);
-                    return ImageSource.FromStream(() => new MemoryStream(imageBytes));
-                }
-                catch
-                {
-                    // Handle invalid base64
-                }
+                // Optional cleanup
+                if (base64.Contains(","))
+                    base64 = base64.Split(',')[1];
+
+                byte[] imageBytes = System.Convert.FromBase64String(base64);
+                return ImageSource.FromStream(() => new MemoryStream(imageBytes));
             }
-            return null;
+            catch
+            {
+                return null;
+            }
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+            throw new NotImplementedException();
     }
 }
