@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="Task2_Users.AppShell"
+    x:Class="Task2.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Task2_Users"
+    xmlns:views="clr-namespace:Task2.Views"
     Shell.FlyoutBehavior="Flyout"
-    Title="Task2_Users">
-
+    Title="Task2">
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
+        ContentTemplate="{DataTemplate views:UsersPage}"
         Route="MainPage" />
-
 </Shell>

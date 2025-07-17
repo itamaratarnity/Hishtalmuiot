@@ -1,4 +1,4 @@
-﻿namespace Task2_Users
+﻿namespace Task2
 {
     public partial class AppShell : Shell
     {

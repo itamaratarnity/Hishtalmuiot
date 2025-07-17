@@ -2,7 +2,7 @@ using System;
 using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 
-namespace Task2_Users;
+namespace Task2;
 
 class Program : MauiApplication
 {

@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace Task2_Users;
+namespace Task2;
 
 public class Program
 {

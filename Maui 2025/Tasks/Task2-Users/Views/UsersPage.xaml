@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Task2.Views"
+             xmlns:services="clr-namespace:Task2.Services"
+             xmlns:viewmodels="clr-namespace:Task2.ViewModels"
+             xmlns:models="clr-namespace:Task2.Models"
+             x:DataType="viewmodels:UsersPageViewModel"
+             FlowDirection="RightToLeft"
+             x:Class="Task2.Views.UsersPage">
+
+    <Grid Margin="15" 
+       RowDefinitions=".1*, .5*">
+        <!-- Search bar -->
+        <Border Stroke="Transparent" Grid.Row="0">
+            <HorizontalStackLayout>
+                <SearchBar Placeholder="חפש משתמש ברשימה" 
+                        SearchCommand="{Binding SearchText}"
+                        MaximumWidthRequest="150"
+                        Text="{Binding SearchText}"
+                        >
+                </SearchBar>
+                <Button 
+                     Command="{Binding ClearFilterCommand}"
+                     FontFamily="MaterialSymbols"
+                     Text="&#xeb32;"
+                     WidthRequest="50"
+                     HeightRequest="50"
+                     ></Button>
+                <Button 
+                     Command="{Binding AllUsersCommand}"
+                     FontFamily="MaterialSymbols"
+                     Text="טען מחדש"
+                     Visual="{Binding HasError}"
+                     WidthRequest="150"
+                     HeightRequest="50"
+                     ></Button>
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Task Collection -->
+        <RefreshView Grid.Row="1" 
+                  Command="{Binding ReloadCommand}"
+                   IsRefreshing="{Binding IsBusy}">
+            <CollectionView x:Name="UsersCollectionView"
+                             ItemsSource="{Binding Users}"
+                             SelectionMode="None">  
+                <CollectionView.EmptyView>
+                    <StackLayout>
+                        <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="לא נמצאו רשומות"></Label>
+                        <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="גרור כלפי מטה לרענון"></Label>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:User">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItem Text="מחיקה" 
+                                           CommandParameter="{Binding .}"
+                                           Command="{Binding BindingContext.DeleteUserCommand , 
+                                                       Source={x:Reference UsersCollectionView}}">      
+                                </SwipeItem>
+                                <SwipeItem Text="צפייה">
+                                </SwipeItem>
+
+                            </SwipeView.RightItems>
+                            <VerticalStackLayout>
+                                <Border>
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding FullName, StringFormat='{0}'}"></Label>
+                                        <Label Text="{Binding Email, StringFormat='{0}'}"></Label>
+                                        <Label Text="{Binding Phone, StringFormat='{0}'}"></Label>
+                                        <Label Text="{Binding Address, StringFormat='{0}'}"></Label>
+                                        <Label Text="{Binding BirthDate, StringFormat='{0:dd/MM/yyyy}'}"></Label>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </VerticalStackLayout>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace Task2_Users;
+namespace Task2;
 
 [Register("AppDelegate")]
 public class AppDelegate : MauiUIApplicationDelegate

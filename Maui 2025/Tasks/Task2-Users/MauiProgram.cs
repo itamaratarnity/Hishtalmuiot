@@ -1,24 +1,21 @@
 ﻿using Microsoft.Extensions.Logging;
+using Task2.Helpers;
 
-namespace Task2_Users;
+namespace Task2;
 
 public static class MauiProgram
 {
-	public static MauiApp CreateMauiApp()
-	{
-		var builder = MauiApp.CreateBuilder();
-		builder
-			.UseMauiApp<App>()
-			.ConfigureFonts(fonts =>
-			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-			});
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .AddPages()
+            .AddViewModels()
+            .AddServices()
+            .AddFonts();
 
-#if DEBUG
-		builder.Logging.AddDebug();
-#endif
-
-		return builder.Build();
-	}
+        builder.Logging.AddDebug();
+        return builder.Build();
+    }
 }

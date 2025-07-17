@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace Task2_Users;
+namespace Task2;
 
 [Application]
 public class MainApplication : MauiApplication
