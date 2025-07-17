@@ -4,17 +4,19 @@ namespace TaskBaseApp
 {
     public partial class App : Application
     {
-		Page firstpage;
-		public App(LoginPage page)
+		IServiceProvider? provider;
+		Page? firstPage;
+        public App(IServiceProvider IServiceProvider)
 		{
 			InitializeComponent();
-			this.firstpage = page;
+			this.provider = provider;
+			this.firstPage = provider?.GetService<UserTasksPage>();
 		}
 
 		protected override Window CreateWindow(IActivationState? activationState)
 		{
-			// return new Window(new AppShell());
-			return new Window(firstpage);
+			//return new Window(new AppShell());
+			return new Window(firstPage);
 		}
 	}
 }
