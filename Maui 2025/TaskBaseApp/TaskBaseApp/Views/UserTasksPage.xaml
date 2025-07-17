@@ -6,10 +6,24 @@
              x:DataType="viewmodels:UserTasksPageViewModel"
              x:Class="TaskBaseApp.Views.UserTasksPage"
              Title="UserTasksPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid Margin="15" RowDefinitions=".1*, .9*, auto">
+        
+        <!-- Search bar -->
+        <Border Stroke="Transparent" Grid.Row="0">
+            <HorizontalStackLayout>
+                <SearchBar Placeholder="הכנס טקסט " 
+                           SearchCommand="{Binding SearchCommand}"
+                           MaximumWidthRequest="280"
+                           Text="{Binding SearchText}"
+                           >
+                </SearchBar>
+                <Button BackgroundColor="Transparent" 
+                        Command="{Binding ClearFilterCommand}"
+                        FontFamily="MaterialSymbols"
+                        Text="&#xeb32;"
+                        ></Button>
+            </HorizontalStackLayout>
+        </Border>
+        <!-- Task Collection -->
+    </Grid>
 </ContentPage>

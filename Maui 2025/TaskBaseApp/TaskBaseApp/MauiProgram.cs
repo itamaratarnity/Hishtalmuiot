@@ -12,19 +12,22 @@ namespace TaskBaseApp
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
-                .AddServices()
-                .AddViewModels()
-                .AddPages()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-					#region הוספת פונטים חדשים
-					fonts.AddFont("MaterialSymbolsOutlined.ttf", "MaterialSymbols");
-					#endregion
-				});
+                    #region הוספת פונטים חדשים
+                    fonts.AddFont("MaterialSymbolsOutlined.ttf", "MaterialSymbols");
+                    #endregion
+                });
 
-			builder.Logging.AddDebug();
+            builder
+                .AddPages()
+                .AddViewModels()
+                .AddServices();
+
+            builder.Logging.AddDebug()
+;
             return builder.Build();
         }
 
@@ -36,7 +39,6 @@ namespace TaskBaseApp
             builder.Services.AddSingleton<Views.UserTasksPage>();
             builder.Services.AddSingleton<Views.AddTaskPage>();
             builder.Services.AddSingleton<Views.TaskDetailsPage>();
-            builder.Services.AddSingleton<ITaskServices, DBMokup>();
             return builder;
         }
 

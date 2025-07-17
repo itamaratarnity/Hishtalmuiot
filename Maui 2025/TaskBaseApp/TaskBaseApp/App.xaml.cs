@@ -6,7 +6,7 @@ namespace TaskBaseApp
     {
 		IServiceProvider? provider;
 		Page? firstPage;
-        public App(IServiceProvider IServiceProvider)
+        public App(IServiceProvider provider)
 		{
 			InitializeComponent();
 			this.provider = provider;
