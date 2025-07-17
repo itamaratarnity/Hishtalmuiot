@@ -9,4 +9,11 @@ public partial class UserTasksPage : ContentPage
 		InitializeComponent();
 		BindingContext = vm;
 	}
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+		//var vm = BindingContext as UserTasksPageViewModel;
+		//vm.LoadDataCommand.Execute(null);
+    }
 }

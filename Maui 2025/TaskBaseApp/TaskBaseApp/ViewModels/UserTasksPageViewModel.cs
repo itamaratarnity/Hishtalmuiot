@@ -58,6 +58,11 @@ public class UserTasksPageViewModel : ViewModelBase
     {
         get;
     }
+
+    public ICommand LoadDataCommand
+    {
+        get;
+    }
     #endregion
 
     public UserTasksPageViewModel(ITaskServices taskServices)
@@ -65,6 +70,8 @@ public class UserTasksPageViewModel : ViewModelBase
         this.taskServices = taskServices;
         this.SearchCommand = new Command(OnSearch);
         ClearFilterCommand = new Command(OnClearFilter, () => string.IsNullOrEmpty(SearchText));
+        LoadDataCommand = new Command(async () => await GetTasksAsync(1));
+
         loadDataTask = GetTasksAsync(1); // Assuming user ID is 1 for demonstration purposes
     }
 
