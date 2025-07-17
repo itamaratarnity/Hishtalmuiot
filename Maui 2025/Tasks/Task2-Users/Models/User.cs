@@ -14,4 +14,6 @@ public class User
     public string Phone { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
     public DateOnly BirthDate { get; set; } = DateOnly.MinValue;
+
+    public string ImageBase64 { get; set; } = string.Empty;
 }
