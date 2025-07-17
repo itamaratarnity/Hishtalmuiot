@@ -150,6 +150,7 @@ public class DBMokup : ITaskServices
     /// <returns>רשימת המשימות.</returns>
     public async Task<List<UserTask>> GetTasks(int userId)
     {
+        throw new Exception("This method is not implemented yet.");
         await Task.Delay(2000);
         return tasks.FindAll(t => t.user.UserId == userId)
                     .Select(t => new UserTask()
