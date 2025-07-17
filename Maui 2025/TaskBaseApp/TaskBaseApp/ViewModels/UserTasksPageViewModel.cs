@@ -1,5 +1,6 @@
 ﻿
 
+using System.Collections.ObjectModel;
 using System.Windows.Input;
 using TaskBaseApp.Models;
 using TaskBaseApp.Service;
@@ -46,6 +47,12 @@ public class UserTasksPageViewModel : ViewModelBase
             }
         }
     }   
+
+    public ObservableCollection<UserTask> AllTasks
+    {
+        get;
+        set;
+    }
     #endregion
 
     #region Commands
@@ -63,6 +70,11 @@ public class UserTasksPageViewModel : ViewModelBase
     {
         get;
     }
+
+    public ICommand DeleteTaskCommand
+    {
+        get;
+    }
     #endregion
 
     public UserTasksPageViewModel(ITaskServices taskServices)
@@ -70,16 +82,30 @@ public class UserTasksPageViewModel : ViewModelBase
         this.taskServices = taskServices;
         this.SearchCommand = new Command(OnSearch);
         ClearFilterCommand = new Command(OnClearFilter, () => string.IsNullOrEmpty(SearchText));
+        DeleteTaskCommand = new Command<UserTask>(DeleteTask);
         LoadDataCommand = new Command(async () => await GetTasksAsync(1));
 
         loadDataTask = GetTasksAsync(1); // Assuming user ID is 1 for demonstration purposes
+        AllTasks = new ObservableCollection<UserTask>();
+
+    }
+
+    private void DeleteTask(UserTask obj)
+    {
+        AllTasks.Remove(obj);
     }
 
     private async Task? GetTasksAsync(int userid)
     {
+        IsBusy = true;
         try
         {
             _allTasks = await taskServices.GetTasks(userid);
+            AllTasks.Clear();
+            foreach (var item in _allTasks)
+            {
+                AllTasks.Add(item);
+            }
         }
         catch (Exception ex)
         {
@@ -90,6 +116,7 @@ public class UserTasksPageViewModel : ViewModelBase
         {
 
         }
+        IsBusy = false;
     }
 
     private void OnClearFilter()

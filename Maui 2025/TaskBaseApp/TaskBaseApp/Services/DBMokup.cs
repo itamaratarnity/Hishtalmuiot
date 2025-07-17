@@ -150,7 +150,7 @@ public class DBMokup : ITaskServices
     /// <returns>רשימת המשימות.</returns>
     public async Task<List<UserTask>> GetTasks(int userId)
     {
-        await Task.Delay(12000);
+        await Task.Delay(2);
         return tasks.FindAll(t => t.user.UserId == userId)
                     .Select(t => new UserTask()
                     {
