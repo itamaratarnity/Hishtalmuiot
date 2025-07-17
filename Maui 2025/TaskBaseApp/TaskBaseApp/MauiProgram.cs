@@ -12,6 +12,9 @@ namespace TaskBaseApp
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .AddServices()
+                .AddViewModels()
+                .AddPages()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -21,16 +24,37 @@ namespace TaskBaseApp
 					#endregion
 				});
 
-			builder.Services.AddSingleton<Views.LoginPage>();
-			builder.Services.AddTransient<ViewModels.LoginPageViewModel>();
-
-			builder.Services.AddSingleton<ITaskServices, DBMokup>();
-
-#if DEBUG
 			builder.Logging.AddDebug();
-#endif
-
             return builder.Build();
         }
+
+        // add extension
+
+        public static MauiAppBuilder AddPages(this MauiAppBuilder builder)
+        {
+            builder.Services.AddSingleton<Views.LoginPage>();
+            builder.Services.AddSingleton<Views.UserTasksPage>();
+            builder.Services.AddSingleton<Views.AddTaskPage>();
+            builder.Services.AddSingleton<Views.TaskDetailsPage>();
+            builder.Services.AddSingleton<ITaskServices, DBMokup>();
+            return builder;
+        }
+
+
+        public static MauiAppBuilder AddViewModels(this MauiAppBuilder builder)
+        {
+            builder.Services.AddTransient<ViewModels.LoginPageViewModel>();
+            builder.Services.AddTransient<ViewModels.UserTasksPageViewModel>();
+            builder.Services.AddTransient<ViewModels.AddTaskPageViewModel>();
+            builder.Services.AddTransient<ViewModels.TaskDetailsPageViewModel>();
+            return builder;
+        }
+
+        public static MauiAppBuilder AddServices(this MauiAppBuilder builder)
+        {
+            builder.Services.AddSingleton<ITaskServices, DBMokup>();
+            return builder;
+        }
+
     }
 }
