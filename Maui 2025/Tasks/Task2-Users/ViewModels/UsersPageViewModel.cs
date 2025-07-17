@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows.Input;
+using Task2.Helper;
 using Task2.Models;
 using Task2.Services;
 
@@ -8,6 +9,8 @@ namespace Task2.ViewModels
     public class UsersPageViewModel : ViewModelBase
     {
         #region Fields
+
+
         private readonly ICrud<User> userService;
         string _searchText = string.Empty;
         List<User> _users = [];
@@ -33,7 +36,7 @@ namespace Task2.ViewModels
             });
 
             // initialize commands
-            AllUsersCommand = new Command(async ()=> await OnAllUsersCommand());
+            AllUsersCommand = new Command(async () => await OnAllUsersCommand());
             DeleteUserCommand = new Command<User>(async (user) => await OnDeleteUserCommand(user));
             AddUserCommand = new Command<User>(async (user) => await OnAddUserCommand(user));
             GetUserCommand = new Command<User>(async (user) => await OnGetUserCommand(user));
@@ -43,6 +46,14 @@ namespace Task2.ViewModels
         }
         #endregion
         #region Properties
+
+        public string FONT_SEARCH => FontHelper.Search;
+        public string ICON_DELETE => FontHelper.Delete;
+        public string ICON_EDIT => FontHelper.Edit;
+        public string ICON_CLEAR => FontHelper.Clear_all;
+        public string ICON_LOAD => FontHelper.Front_loader;
+        public string ICON_REFRESH => FontHelper.Refresh;
+        
         public string SearchText
         {
             get => _searchText;
@@ -119,13 +130,13 @@ namespace Task2.ViewModels
             }
         }
 
-        private async Task  OnDeleteUserCommand(User obj)
+        private async Task OnDeleteUserCommand(User obj)
         {
             if (_users != null)
             {
-                await this.userService.Remove(obj); 
+                await this.userService.Remove(obj);
                 Users.Remove(obj);
-                
+
             }
             else
             {
@@ -175,7 +186,7 @@ namespace Task2.ViewModels
             {
                 Console.WriteLine("Error Loading users");
                 ErrorText = ex.Message;
-                HasError = true; 
+                HasError = true;
             }
             finally
             {

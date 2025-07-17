@@ -39,8 +39,6 @@ xmlns:models="clr-namespace:Task2.Models"
                    Placeholder="חפש משתמש ברשימה"  
                    Text="{Binding SearchText}"  
                    FontSize="16"  
-                   BackgroundColor="White"  
-                   CancelButtonColor="#0078D7"  
                    Margin="0"  
                    VerticalOptions="Center" />  
                <!-- Clear Button -->  
@@ -48,10 +46,9 @@ xmlns:models="clr-namespace:Task2.Models"
                    Grid.Column="2"  
                    Command="{Binding ClearFilterCommand}"  
                    FontFamily="MaterialSymbols"  
-                   Text="&#xeb32;"  
+                   Text="{Binding ICON_CLEAR}"  
                    WidthRequest="44"  
                    HeightRequest="44"  
-                   BackgroundColor="#E0E0E0"  
                    CornerRadius="22"  
                    Padding="0"  
                    VerticalOptions="Center" />  
@@ -60,10 +57,9 @@ xmlns:models="clr-namespace:Task2.Models"
                    Grid.Column="3"  
                    Command="{Binding AllUsersCommand}"  
                    FontFamily="MaterialSymbols"  
-                   Text="&#xe5d5;" 
+                   Text="{Binding ICON_LOAD}"   
                    WidthRequest="44"  
                    HeightRequest="44"  
-                   BackgroundColor="#E0E0E0"  
                    CornerRadius="22"  
                    Padding="0"  
                    VerticalOptions="Center" />  
@@ -79,8 +75,9 @@ xmlns:models="clr-namespace:Task2.Models"
                <CollectionView.EmptyView>  
                    <StackLayout>  
                        <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="לא נמצאו רשומות"></Label>  
-                       <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="גרור כלפי מטה לרענון"></Label>  
-                   </StackLayout>  
+                       <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="גרור כלפי מטה לרענון"></Label>
+                        <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontFamily="MaterialSymbols" Text="{Binding ICON_REFRESH}"   ></Label>
+                    </StackLayout>  
                </CollectionView.EmptyView>  
                <CollectionView.ItemTemplate>  
                    <DataTemplate x:DataType="models:User">  
