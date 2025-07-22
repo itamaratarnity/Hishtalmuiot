@@ -6,8 +6,16 @@
     xmlns:views="clr-namespace:Task2.Views"
     Shell.FlyoutBehavior="Flyout"
     Title="Task2">
+
+    <!-- Define the Users Main page -->
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate views:UsersPage}"
         Route="MainPage" />
+
+    <!-- Define the Add User page -->
+    <ShellContent 
+        Title="Add User" 
+        ContentTemplate="{DataTemplate views:AddUserPage}" 
+        Route="AddUserPage" />
 </Shell>

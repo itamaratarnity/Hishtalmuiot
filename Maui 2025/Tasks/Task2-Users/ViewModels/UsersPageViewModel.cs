@@ -16,6 +16,7 @@ namespace Task2.ViewModels
         List<User> _users = [];
         Task? task = null;
         #endregion
+     
         #region Constructors
         public UsersPageViewModel(ICrud<User> userService) : base()
         {
@@ -45,6 +46,7 @@ namespace Task2.ViewModels
             ClearFilterCommand = new Command(() => SearchText = string.Empty);
         }
         #endregion
+        
         #region Properties
 
         public string FONT_SEARCH => FontHelper.Search;
@@ -68,6 +70,7 @@ namespace Task2.ViewModels
         }
         public ObservableCollection<User> Users { get; set; } = [];
         #endregion
+        
         #region Commands
         public ICommand AllUsersCommand { get; }
         public ICommand DeleteUserCommand { get; }
@@ -78,6 +81,7 @@ namespace Task2.ViewModels
         public ICommand ReloadCommand { get; }
 
         #endregion
+        
         #region Methods & Command Events
 
         private async Task OnReloadCommand()
@@ -96,8 +100,6 @@ namespace Task2.ViewModels
                 HasError = true;
             }
         }
-
-
         private async Task OnAllUsersCommand()
         {
             this._users = await this.userService.All();
@@ -113,7 +115,6 @@ namespace Task2.ViewModels
                 HasError = true;
             }
         }
-
         private async Task OnSearchUsersCommand()
         {
             this._users = await this.userService.All();
@@ -129,7 +130,6 @@ namespace Task2.ViewModels
                 HasError = true;
             }
         }
-
         private async Task OnDeleteUserCommand(User obj)
         {
             if (_users != null)
@@ -144,7 +144,6 @@ namespace Task2.ViewModels
                 HasError = true;
             }
         }
-
         private async Task OnGetUserCommand(User obj)
         {
             if (_users != null)
@@ -157,19 +156,9 @@ namespace Task2.ViewModels
                 HasError = true;
             }
         }
-
         private async Task OnAddUserCommand(User obj)
         {
-            if (_users != null)
-            {
-                await this.userService.Add(obj);
-                Users.Add(obj);
-            }
-            else
-            {
-                ErrorText = "Failed to add user.";
-                HasError = true;
-            }
+            await Shell.Current.GoToAsync("/AddUserPage");
         }
 
         private async Task? Task()
