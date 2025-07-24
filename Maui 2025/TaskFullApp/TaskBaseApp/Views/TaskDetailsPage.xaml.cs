@@ -1,9 +1,12 @@
+using TaskBaseApp.ViewModels;
+
 namespace TaskBaseApp.Views;
 
 public partial class TaskDetailsPage : ContentPage
 {
-	public TaskDetailsPage()
+	public TaskDetailsPage(TaskDetailsPageViewModel vm)
 	{
 		InitializeComponent();
+		BindingContext = vm;
 	}
 }

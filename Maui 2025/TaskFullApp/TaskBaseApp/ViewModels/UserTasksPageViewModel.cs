@@ -150,8 +150,21 @@ public class UserTasksPageViewModel:ViewModelBase
     private async Task ShowDetails()
 	{
 		// אפשרות 1: העברת פרמטר פשטוט כאשר המידע הוא חלקי בלבד והוא יפנה לשרת ויביא את המידע
-		await Shell.Current.GoToAsync(@$"TaskDetailsPage?id={SelectedTask.TaskId}&description={SelectedTask.TaskDescription}");
-	}
+		//await Shell.Current.GoToAsync(@$"TaskDetailsPage?id={SelectedTask.TaskId}&description={SelectedTask.TaskDescription}");
+
+		// דרך שניה זה להעביר אובייקט שלם
+		try
+		{
+            Dictionary<string, object> parameters = new();
+            parameters.Add("selectedTask", SelectedTask.ToUserTask());
+            await Shell.Current.GoToAsync(@$"TaskDetailsPage", parameters);
+
+        }
+        catch (Exception ex)
+		{
+			await Shell.Current.DisplayAlert("error", ex.Message,"cancel");
+		}
+    }
 
 	#endregion
 

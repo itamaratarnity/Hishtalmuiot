@@ -9,13 +9,13 @@ namespace TaskBaseApp
 		{
 			InitializeComponent();
 			// Initialize the first page of the application
-			this.firstpage =provider.GetService<UserTasksPage>();
+			//this.firstpage =provider.GetService<UserTasksPage>();
 		}
 
 		protected override Window CreateWindow(IActivationState? activationState)
 		{
-			// return new Window(new AppShell());
-			return new Window(firstpage);
+			return new Window(new AppShell());
+		//	return new Window(firstpage);
 		}
 	}
 }

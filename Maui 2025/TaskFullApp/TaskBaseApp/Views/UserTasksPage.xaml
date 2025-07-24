@@ -37,7 +37,7 @@
                 x:Name="taskCollections"
                 ItemsSource="{Binding Tasks}"
                 SelectionMode="Single"
-                SelectionChangedCommand="{Binding Sho}"
+                SelectionChangedCommand="{Binding ShowTaskDialogCommand}"
                 SelectedItem="{Binding SelectedTask}"
                 >
 

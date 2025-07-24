@@ -14,6 +14,11 @@ namespace TaskBaseApp.Models
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        public object ToUserTask()
+        {
+           return task;
+        }
+
         public string TaskDescription
         {
             get => task.TaskDescription;
