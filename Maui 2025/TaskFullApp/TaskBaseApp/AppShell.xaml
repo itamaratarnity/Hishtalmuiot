@@ -5,10 +5,69 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:TaskBaseApp.Views"
     Title="TaskBaseApp">
+    
+    <Shell.FlyoutHeader>
+        <StackLayout>
+            <Image Source="dotnet_bot.png"></Image>
+        </StackLayout>
+    </Shell.FlyoutHeader>
+    
+    <Shell.FlyoutFooter>
+        <StackLayout>
+            <Label Text="Created by.."></Label>
+        </StackLayout>
+    </Shell.FlyoutFooter>
+    
+    <FlyoutItem Title="ראשי" FlyoutIcon="home.png">
+        <ShellContent
+            Icon="home.png"
+            Title="Home" 
+            ContentTemplate="{DataTemplate local:LoginPage}"
+            Route="LoginPage" />
+        <ShellContent
+            Icon="add.png"
+           Title="Add Task"
+          ContentTemplate="{DataTemplate local:AddTaskPage}"
+          Route="AddTaskPage" />
+    </FlyoutItem>
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:LoginPage}"
-        Route="LoginPage" />
+
+    <FlyoutItem Title="משימות" FlyoutIcon="appicon.png">
+        <ShellContent
+         Title="Home" 
+         ContentTemplate="{DataTemplate local:LoginPage}"
+         Route="LoginPage" />
+        <ShellContent
+        Title="Add Task"
+       ContentTemplate="{DataTemplate local:AddTaskPage}"
+       Route="AddTaskPage" />
+    </FlyoutItem>
+
+    <MenuItem IconImageSource="view.png" Text="עזרה">
+
+    </MenuItem>
+
+    
+    <!--<TabBar >
+        <Tab Title="Tab1">
+            <ShellContent
+                   Icon="view.png"
+                   Title="Home" 
+                   ContentTemplate="{DataTemplate local:LoginPage}"
+                   Route="LoginPage" />
+
+            <ShellContent
+                Icon="add.png"
+                Title="Add Task"
+                ContentTemplate="{DataTemplate local:AddTaskPage}"
+                Route="AddTaskPage" />
+        </Tab>
+        <Tab Title="Tab1">
+            <ShellContent
+                         Title="Add Task"
+                        ContentTemplate="{DataTemplate local:AddTaskPage}"
+                        Route="AddTaskPage" />
+        </Tab>
+    </TabBar>-->
 
 </Shell>

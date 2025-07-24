@@ -210,9 +210,15 @@ public class LoginPageViewModel : ViewModelBase
 		else
 		{
 			// במקרה של כישלון
-			LoginMessage = AppMessages.LoginErrorMessage;
-			MessageColor = Colors.Red;
-		}
-		IsBusy = false; // מסיים את מצב "עסוק"
+			//await Shell.Current.DisplayAlert("שגיאה", "שם משתמש או סיסמה לא תקינים", "אוקי");
+			//await Shell.Current.DisplayAlert("שגיאה", AppMessages.LoginErrorMessage, "אישור");
+			string result = await Shell.Current.DisplayPromptAsync("שגיאה", AppMessages.LoginErrorMessage, "אישור", "ביטול");
+			string result1 = await Shell.Current.DisplayActionSheet("שגיאה", AppMessages.LoginErrorMessage, "אישור", "ביטול","בטל ביטול","option1","option2");
+
+
+            //LoginMessage = AppMessages.LoginErrorMessage;
+            //MessageColor = Colors.Red;
+        }
+        IsBusy = false; // מסיים את מצב "עסוק"
 	}
 }

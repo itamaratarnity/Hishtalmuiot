@@ -7,6 +7,10 @@
     xmlns:viewmodels="clr-namespace:TaskBaseApp.ViewModels"
     Title="UserTasksPage"
     x:DataType="viewmodels:UserTasksPageViewModel">
+    <Shell.TabBarIsVisible>
+        False
+    </Shell.TabBarIsVisible>
+    
     <Grid Margin="15" RowDefinitions=".1*,.9*,auto">
         <Border Stroke="Transparent">
             <HorizontalStackLayout>
@@ -32,7 +36,31 @@
             <CollectionView
                 x:Name="taskCollections"
                 ItemsSource="{Binding Tasks}"
-                SelectionMode="None">
+                SelectionMode="Single"
+                SelectionChangedCommand="{Binding Sho}"
+                SelectedItem="{Binding SelectedTask}"
+                >
+
+                <CollectionView.Header>
+                    <StackLayout>
+                        <Label
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Text="זוהי כותרת ראשית"
+                            HorizontalOptions="Center" />
+                    </StackLayout>
+                </CollectionView.Header>
+
+                <CollectionView.Footer>
+                    <StackLayout>
+                        <Label
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Text="זוהי כותרת תחתית"
+                            HorizontalOptions="Center" />
+                    </StackLayout>
+                </CollectionView.Footer>
+
                 <CollectionView.EmptyView>
                     <StackLayout
                         Padding="20"
@@ -54,7 +82,10 @@
                     <DataTemplate x:DataType="models:ObservableUserTask">
                         <SwipeView>
                             <SwipeView.RightItems>
-                                <SwipeItem Command="{Binding DeleteTaskCommand, Source={x:RelativeSource AncestorType={x:Type viewmodels:UserTasksPageViewModel}, Mode=FindAncestorBindingContext}}" CommandParameter="{Binding .}">
+                                <SwipeItem Command="{Binding DeleteTaskCommand, 
+                                                     Source={x:RelativeSource AncestorType={x:Type viewmodels:UserTasksPageViewModel}, 
+                                                                                            Mode=FindAncestorBindingContext}}" 
+                                                                                            CommandParameter="{Binding .}">
                                     <!--  שימוש בICONS  -->
                                     <SwipeItem.IconImageSource>
                                         <FontImageSource>

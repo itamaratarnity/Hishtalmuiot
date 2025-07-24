@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Android.Text.Method;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -20,16 +21,32 @@ public class UserTasksPageViewModel:ViewModelBase
 
 	ObservableCollection<ObservableUserTask> _allUserTasks=new(); // Collection of User tasks for binding to the UI
 	ObservableCollection<ObservableUserTask> _filteredUserTasks = new(); // Collection of completed User tasks for binding to the UI
-	bool _isLoading = false; // Indicates whether data is currently being loaded
+	ObservableUserTask selectedTask;
+
+    bool _isLoading = false; // Indicates whether data is currently being loaded
 	int userId;
         bool _hasError=false;
 	string _searchText;
-	#endregion
+    #endregion
 
 
-	#region Properties
-	public ObservableCollection<ObservableUserTask> Tasks{get; set;} 
-	public bool IsLoading{
+    #region Properties
+    public ObservableCollection<ObservableUserTask> Tasks { get; set; }
+
+
+    public ObservableUserTask SelectedTask { 
+		get=> selectedTask;
+		set {
+            if (selectedTask != value)
+            {
+                selectedTask = value;
+                OnPropertyChanged();
+            }
+        }
+
+    }
+
+    public bool IsLoading{
 		get => _isLoading;
 		set
 		{
@@ -101,7 +118,12 @@ public class UserTasksPageViewModel:ViewModelBase
 	{
 		get;
 	}
-	public ICommand DeleteTaskCommand
+
+    public ICommand ShowTaskDialogCommand
+    {
+        get;
+    }
+    public ICommand DeleteTaskCommand
 	{
 		get;
 	}
@@ -117,9 +139,20 @@ public class UserTasksPageViewModel:ViewModelBase
 		FilterTaskCommand = new Command<string>(async (query) => await FilterTasks(query));
 		ClearFilterCommand = new Command(async () => await FilterTasks(string.Empty),()=>string.IsNullOrEmpty(SearchText)&&!IsLoading);
 		ChangeTaskDescriptionCommand = new Command(() => { if (Tasks.Count > 0) { Tasks[0].TaskDescription = "וואחד שינוי"; } });
-		DeleteTaskCommand = new Command<ObservableUserTask>(DeleteTask);
+		ShowTaskDialogCommand = new Command(async () =>
+		{
+            await ShowDetails();
+		});
+        DeleteTaskCommand = new Command<ObservableUserTask>(DeleteTask);
 		loadData =LoadUserTasksAsync();
 	}
+
+    private async Task ShowDetails()
+	{
+		// אפשרות 1: העברת פרמטר פשטוט כאשר המידע הוא חלקי בלבד והוא יפנה לשרת ויביא את המידע
+		await Shell.Current.GoToAsync(@$"TaskDetailsPage?id={SelectedTask.TaskId}&description={SelectedTask.TaskDescription}");
+	}
+
 	#endregion
 
 	#region Methods
@@ -173,7 +206,8 @@ public class UserTasksPageViewModel:ViewModelBase
 					Tasks.Add(task);
 				}
 			await Task.Delay(500);
-			IsLoading = false;
+			//SelectedTask = Tasks[0]; // Set the first task as selected by default
+            IsLoading = false;
 			HasError = false;
 		}
 		catch (Exception ex)
