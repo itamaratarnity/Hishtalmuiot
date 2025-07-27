@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TaskBaseApp.Views.AddTaskPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:TaskBaseApp.ViewModels"
+    Title="AddTaskPage"
+    Style="{StaticResource contentPageBackground}"
+    x:DataType="viewmodels:AddTaskPageViewModel">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Button" x:Key="buttonStyle">
+                <Setter Property="HorizontalOptions" Value="Center"></Setter>
+                <Setter Property="BorderWidth" Value="3"></Setter>
+                <Setter Property="BorderColor" Value="Green"></Setter>
+                <Setter Property="WidthRequest" Value="100"></Setter>
+                <Setter Property="FontSize" Value="12"></Setter>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Welcome to .NET MAUI!"
+            VerticalOptions="Center" />
+        <Button
+            Style="{StaticResource buttonStyle}"
+            FontSize="{StaticResource ButtonWidth}"
+            Command="{Binding GotoProfileCommand}"
+            Text="מסך פרופיל משתמש"
+            />
+    </VerticalStackLayout>
+</ContentPage>
