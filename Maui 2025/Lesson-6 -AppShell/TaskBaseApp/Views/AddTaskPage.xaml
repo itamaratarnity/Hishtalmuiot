@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:viewmodels="clr-namespace:TaskBaseApp.ViewModels"
     Title="AddTaskPage"
-    Style="{StaticResource contentPageBackground}"
+    Style="{DynamicResource contentPageBackground}"
     x:DataType="viewmodels:AddTaskPageViewModel">
 
     <ContentPage.Resources>

@@ -72,13 +72,13 @@
                     TextColor="Wheat"
                     VerticalOptions="Center" />
                 <Button
-                    Style="{StaticResource buttonStyle}"
                     Margin="5,0,0,0"
                     Padding="0"
                     BackgroundColor="Transparent"
                     Command="{Binding ShowPasswordCommand}"
                     FontFamily="MaterialSymbols"
                     FontSize="24"
+                    Style="{StaticResource IconLabels}"
                     HorizontalOptions="End"
                     Text="{Binding IsPassword, Converter= {converters:BoolToIconConverter}}"
                     TextColor="White"
