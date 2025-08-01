@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProject.Views.User.AddUser"
+             xmlns:views="clr-namespace:FinalProject.Views"
+             xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.User"
+             x:DataType="viewmodels:AddUserViewModel"
+             Title="Add User">
+    <VerticalStackLayout>
+        <Label 
+            Text="Add User"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+    </VerticalStackLayout>
+</ContentPage>
