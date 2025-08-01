@@ -44,7 +44,6 @@
                 ColumnDefinitions="*,Auto"
                 VerticalOptions="Center">
                 <Entry
-                    IsPassword="{Binding IsPassword}"
                     Placeholder="סיסמה"
                     Style="{StaticResource passwordEntryStyle}"
                     Text="{Binding Password}" />

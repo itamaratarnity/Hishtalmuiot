@@ -1,7 +1,7 @@
 ﻿using FinalProject.Classes.Helpers;
 using System.Globalization;
 
-namespace Task2.Converters;
+namespace FinalProject.Classes.Converters;
 
 internal class boolToIconConverter : IValueConverter
 {

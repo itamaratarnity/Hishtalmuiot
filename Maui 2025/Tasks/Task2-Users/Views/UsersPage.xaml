@@ -148,9 +148,6 @@
             </CollectionView>
         </RefreshView>
 
-        <Border  
-               Grid.Row="2"  
-               Padding="10"  
-D
+        
     </Grid>
 </ContentPage>

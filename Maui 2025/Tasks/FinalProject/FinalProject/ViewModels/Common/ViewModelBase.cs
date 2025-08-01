@@ -7,6 +7,8 @@ public class ViewModelBase: INotifyPropertyChanged
 {
     #region Fields
     private bool _isBusy;
+    private bool _hasError = false;
+    private string _errorText = string.Empty;
     #endregion
 
     #region Properties
@@ -18,6 +20,31 @@ public class ViewModelBase: INotifyPropertyChanged
             if (_isBusy != value)
             {
                 _isBusy = value;
+                OnPropertyChanged(); // מודיע ל-UI על השינוי
+            }
+        }
+    }
+
+    public bool HasError
+    {
+        get => _hasError;
+        set
+        {
+            if (_hasError != value)
+            {
+                _hasError = value;
+                OnPropertyChanged(); // מודיע ל-UI על השינוי
+            }
+        }
+    }
+    public string ErrorText
+    {
+        get => _errorText;
+        set
+        {
+            if (_errorText != value)
+            {
+                _errorText = value;
                 OnPropertyChanged(); // מודיע ל-UI על השינוי
             }
         }

@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 
-namespace TaskBaseApp.Converters;
+namespace FinalProject.Classes.Converters;
 class InverseBoolConverter : IValueConverter
 {
 	public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
