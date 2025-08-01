@@ -35,7 +35,8 @@
                 <SearchBar  
                    Grid.Column="1"  
                    Placeholder="חפש משתמש ברשימה"  
-                   Text="{Binding SearchText}"  
+                   Text="{Binding SearchText}"
+                   SearchCommand="{Binding FilterUsersCommand}"
                    FontSize="16"  
                    Margin="0"  
                    VerticalOptions="Center" />

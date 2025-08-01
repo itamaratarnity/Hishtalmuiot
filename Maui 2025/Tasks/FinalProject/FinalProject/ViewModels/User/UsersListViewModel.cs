@@ -6,6 +6,7 @@ using FinalProject.Classes.Models;
 using FinalProject.Classes.Services.Common;
 using FinalProject.ViewModels.Common;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 public class UsersListViewModel : ViewModelBase
@@ -13,12 +14,13 @@ public class UsersListViewModel : ViewModelBase
     #region Fields
     private readonly ICrud<User> userService;
     string _searchText = string.Empty;
+    List<User> _all = [];
     List<User> _users = [];
     Task? task = null;
     #endregion
 
     #region Constructors
-    public UsersListViewModel(ICrud<User> userService) : 
+    public UsersListViewModel(ICrud<User> userService) :
         base(Messages.UserListTitle)
     {
         // inject service from dependency injection
@@ -39,6 +41,7 @@ public class UsersListViewModel : ViewModelBase
 
         // initialize commands
         AllUsersCommand = new Command(async () => await OnAllUsersCommand());
+        FilterUsersCommand = new Command<string>(async (query) => await OnFilterUserCommand());
         DeleteUserCommand = new Command<User>(async (user) => await OnDeleteUserCommand(user));
         AddUserCommand = new Command<User>(async (user) => await OnAddUserCommand(user));
         GetUserCommand = new Command<User>(async (user) => await OnGetUserCommand(user));
@@ -80,6 +83,7 @@ public class UsersListViewModel : ViewModelBase
     public ICommand SearchUsersCommand { get; }
     public ICommand ClearFilterCommand { get; }
     public ICommand ReloadCommand { get; }
+    public ICommand FilterUsersCommand { get; }
 
     #endregion
 
@@ -87,9 +91,21 @@ public class UsersListViewModel : ViewModelBase
 
     private async Task OnReloadCommand()
     {
-        await this.userService.Init();
-        this._users = await this.userService.All();
-        if (_users != null)
+        IsBusy = true;
+        this._users = _all;
+        if (!string.IsNullOrEmpty(SearchText))
+        {
+            _users = await this.userService.Filter(u => u.FullName.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Email.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Phone.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Address.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                                                        );
+        }
+
+            if (_users != null)
         {
             Users.Clear();
             foreach (var item in _users)
@@ -131,6 +147,31 @@ public class UsersListViewModel : ViewModelBase
             HasError = true;
         }
     }
+
+    private async Task OnFilterUserCommand()
+    {
+        IsBusy = true;
+
+        if (!string.IsNullOrEmpty(SearchText))
+        {
+            _users = await this.userService.Filter(u => u.FullName.Contains(SearchText, StringComparison.OrdinalIgnoreCase) 
+                                                        ||
+                                                        u.Email.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Phone.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Address.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                                                        );
+
+            Users.Clear();
+            foreach (var item in _users)
+            {
+                Users.Add(item);
+            }
+        }
+        IsBusy = false;
+    }
+
     private async Task OnDeleteUserCommand(User obj)
     {
         if (_users != null)
@@ -167,9 +208,9 @@ public class UsersListViewModel : ViewModelBase
         IsBusy = true;
         try
         {
-            _users = await userService.All();
+            _all = await userService.All();
             Users.Clear();
-            foreach (var item in _users)
+            foreach (var item in _all)
                 Users.Add(item);
         }
         catch (Exception ex)
