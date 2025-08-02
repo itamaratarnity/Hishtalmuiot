@@ -11,6 +11,8 @@ public partial class AppShellAdmin : Shell
         BindingContext = vm;
 
         Routing.RegisterRoute("//UsersList", typeof(UsersList));
-        Routing.RegisterRoute("//AddUser", typeof(AddUser));
+        Routing.RegisterRoute("UsersList/UserDetails", typeof(UserDetails));
+        Routing.RegisterRoute("UsersList/AddUser", typeof(AddUser));
+        
     }
 }

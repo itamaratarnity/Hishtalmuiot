@@ -15,6 +15,7 @@ public class LoginViewModel : ViewModelBase
     IServiceProvider provider;
     private string? _userName;
     private string? _password;
+    private Task _task;
     #endregion
 
     #region Properties
@@ -61,13 +62,15 @@ public class LoginViewModel : ViewModelBase
         this.provider = provider;
         this.service = service;
         LoginCommand = new Command(async () => await Login(), CanLogin);
-        Task.Run(() => {
-            SecureStorage.Default.GetAsync("userName");
-        }); 
+        _task = LoadDataFromStorage();
     }
     #endregion
 
     #region Methods
+    public async Task LoadDataFromStorage()
+    {
+        UserName = await SecureStorage.Default.GetAsync("userName");
+    }
     public bool CanLogin()
     {
         return !string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(Password);

@@ -169,7 +169,7 @@ public class UsersListViewModel : ViewModelBase
 
         Dictionary<string, object> param = new Dictionary<string, object>();
         param.Add("selectedUser", SelectedUser!.ToUser());
-        await Shell.Current.GoToAsync("UsersList/UserDetails", param);
+        await Shell.Current.GoToAsync("//UsersList/UserDetails", param);
     }
     private async Task OnAddUserCommand()
     {
