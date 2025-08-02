@@ -1,6 +1,7 @@
 ﻿using FinalProject.Classes.Models;
 using FinalProject.Classes.Services.Common;
 using System.Diagnostics;
+using System.Text.Json;
 
 namespace FinalProject.Classes.Services.Users
 {
@@ -78,7 +79,7 @@ namespace FinalProject.Classes.Services.Users
             try
             {
                 await Task.Delay(1000);
-                InitializeUsers();
+                InitializeUsersAsync();
                 return true;
             }
             catch (Exception ex)
@@ -88,11 +89,16 @@ namespace FinalProject.Classes.Services.Users
 
             }
 
-            void InitializeUsers()
+            async Task InitializeUsersAsync()
             {
-                if (users != null && users.Count > 0) return;
-
-                users = new List<User>()
+                string? userJson = await SecureStorage.Default.GetAsync("users");
+                if (!string.IsNullOrEmpty(userJson))
+                {
+                    users = JsonSerializer.Deserialize<List<User>>(userJson) ?? new List<User>();
+                }
+                else
+                {
+                    users = new List<User>()
                         {
                             new ()
                             {
@@ -231,6 +237,8 @@ namespace FinalProject.Classes.Services.Users
                                 ImageBase64 = AVATAR1
                             },
                         };
+                    await SaveToStorage();
+                }
             }
         }
 
@@ -264,8 +272,15 @@ namespace FinalProject.Classes.Services.Users
                 existing.ImageBase64 = obj.ImageBase64;
                 existing.IsAdmin = obj.IsAdmin;
             }
+            await SaveToStorage();
             return true;
 
+        }
+
+        private async Task SaveToStorage()
+        {
+            string userJson = JsonSerializer.Serialize(users);
+            await SecureStorage.Default.SetAsync("users", userJson);
         }
         #endregion
     }
