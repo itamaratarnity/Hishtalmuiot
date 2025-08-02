@@ -7,7 +7,6 @@
     xmlns:viewmodels="clr-namespace:TaskBaseApp.ViewModels"
     Title="UserTasksPage"
     x:DataType="viewmodels:UserTasksPageViewModel">
-
     <Grid Margin="15" RowDefinitions=".1*,.9*,auto">
         <Border Stroke="Transparent">
             <HorizontalStackLayout>
@@ -59,11 +58,8 @@
                             Text="גרור כלפי מטה לרענון."
                             TextColor="Gray" />
                     </StackLayout>
-
                 </CollectionView.EmptyView>
-
                 <CollectionView.ItemTemplate>
-
                     <DataTemplate x:DataType="models:ObservableUserTask">
                         <SwipeView>
                             <!--  כיוון גרירה  -->
@@ -77,7 +73,6 @@
                                     <SwipeItem.IconImageSource>
                                         <FontImageSource Glyph="{StaticResource IconDelete}">
                                             <FontImageSource.FontFamily>MaterialSymbols</FontImageSource.FontFamily>
-
                                         </FontImageSource>
                                     </SwipeItem.IconImageSource>
                                 </SwipeItem>
@@ -87,7 +82,6 @@
                                     IconImageSource="view.png"
                                     Text="צפייה" />
                             </SwipeView.RightItems>
-
                             <!--  Use a Grid inside a Border for a modern card view  -->
                             <Border
                                 Margin="15,7"
@@ -95,50 +89,54 @@
                                 BackgroundColor="White"
                                 Stroke="LightGray"
                                 StrokeShape="RoundRectangle 10">
-
-                                <Grid
-                                    ColumnDefinitions="*, Auto"
-                                    RowDefinitions="Auto, Auto"
-                                    RowSpacing="5">
-                                    <!--  Task Description  -->
-                                    <Label
-                                        FontAttributes="Bold"
-                                        FontSize="16"
-                                        Text="{Binding TaskDescription}"
-                                        VerticalOptions="Center" />
-                                    <!--  Due Date  -->
-                                    <Label
-                                        Grid.Row="1"
-                                        Grid.Column="0"
-                                        FontSize="13"
-                                        Text="{Binding TaskDueDate, StringFormat='Due: {0:dd/MM/yyyy}'}"
-                                        TextColor="Gray"
-                                        VerticalOptions="Center" />
-                                    <!--  Urgency Level as a Chip  -->
-                                    <Border
-                                        Grid.RowSpan="2"
-                                        Grid.Column="1"
-                                        Padding="10,5"
-                                        BackgroundColor="LightGray"
-                                        StrokeShape="RoundRectangle 15"
+                                <HorizontalStackLayout Spacing="15">
+                                    <!-- User Avatar or Initials -->
+                                    <Border  
+                                        WidthRequest="48"  
+                                        HeightRequest="48"  
+                                        Stroke="LightGray"  
+                                        StrokeThickness="1"  
+                                        BackgroundColor="#f0f0f0"  
                                         VerticalOptions="Center">
-                                        <Label
-                                            FontAttributes="Bold"
-                                            FontSize="12"
-                                            Text="{Binding UrgencyLevel.UrgencyLevelName}"
-                                            VerticalOptions="Center" />
+                                        <Image  
+                                            Source="{Binding ImageBase64, Converter={StaticResource Base64ToImageSourceConverter}}"   
+                                            Aspect="AspectFill"  
+                                            WidthRequest="44"  
+                                            HeightRequest="44"  
+                                            VerticalOptions="Center"  
+                                            HorizontalOptions="Center" />
                                     </Border>
-                                </Grid>
+                                    <!-- User Details -->
+                                    <VerticalStackLayout>
+                                        <Label  
+                    Text="{Binding FullName}"  
+                    FontAttributes="Bold"  
+                    FontSize="18"  
+                    TextColor="Black" />
+                                        <Label  
+                    Text="{Binding Email}"  
+                    FontSize="14"  
+                    TextColor="Gray" />
+                                        <Label  
+                    Text="{Binding Phone}"  
+                    FontSize="14"  
+                    TextColor="DimGray" />
+                                        <Label  
+                    Text="{Binding Address}"  
+                    FontSize="13"  
+                    TextColor="DarkGray" />
+                                        <Label  
+                    Text="{Binding BirthDate, StringFormat='{0:dd/MM/yyyy}'}"  
+                    FontSize="13"  
+                    TextColor="DarkGray" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
                             </Border>
                         </SwipeView>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
         </RefreshView>
-        <Button
-            Grid.Row="2"
-            Command="{Binding ChangeTaskDescriptionCommand}"
-            Text="+"
-            WidthRequest="50" />
+    
     </Grid>
 </ContentPage>

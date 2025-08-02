@@ -211,7 +211,7 @@ namespace FinalProject.Classes.Services.Users
                                 UserId = "10",
                                 FullName = "Admin",
                                 Address = "Asher 8,Netanta",
-                                Email = "admin@gmail.com",
+                                Email = "admin",
                                 Password = "1234",
                                 Phone = "972-452-7890",
                                 BirthDate = new DateOnly(1971, 8, 5),
@@ -224,7 +224,7 @@ namespace FinalProject.Classes.Services.Users
                                 UserId = "11",
                                 FullName = "User",
                                 Address = "Jitomir 9,Tel aviv",
-                                Email = "user@gmail.com",
+                                Email = "user",
                                 Password = "1234",
                                 Phone = "891-452-7890",
                                 BirthDate = new DateOnly(1971, 8, 5),
@@ -247,6 +247,25 @@ namespace FinalProject.Classes.Services.Users
                 Debug.WriteLine($"Error removing user: {ex.Message}");
                 return false;
             }
+        }
+
+        public async Task<bool> Update(User obj)
+        {
+            await Task.Delay(1000);
+            User? existing = users.Find(u => u.UserId == obj.UserId);
+            if (existing != null)
+            {
+                existing.FullName = obj.FullName;
+                existing.Address = obj.Address;
+                existing.Email = obj.Email;
+                existing.Password = obj.Password;
+                existing.Phone = obj.Phone;
+                existing.BirthDate = obj.BirthDate;
+                existing.ImageBase64 = obj.ImageBase64;
+                existing.IsAdmin = obj.IsAdmin;
+            }
+            return true;
+
         }
         #endregion
     }

@@ -5,11 +5,5 @@
              xmlns:views="clr-namespace:FinalProject.Views"
              xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.User"
              x:DataType="viewmodels:AddUserViewModel"
-             Title="Add User">
-    <VerticalStackLayout>
-        <Label 
-            Text="Add User"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="{Binding Title}">
 </ContentPage>

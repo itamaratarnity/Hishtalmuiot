@@ -9,6 +9,5 @@ public partial class AppShellUser : Shell
     {
         InitializeComponent();
         BindingContext = vm;
-        Routing.RegisterRoute("//UsersList", typeof(UsersList));
     }
 }

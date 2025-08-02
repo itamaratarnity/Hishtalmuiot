@@ -3,6 +3,7 @@
 using FinalProject.Classes.Common;
 using FinalProject.Classes.Helpers;
 using FinalProject.Classes.Models;
+using FinalProject.Classes.Models.Obsevables;
 using FinalProject.Classes.Services.Common;
 using FinalProject.ViewModels.Common;
 using System.Collections.ObjectModel;
@@ -12,11 +13,23 @@ using System.Windows.Input;
 public class UsersListViewModel : ViewModelBase
 {
     #region Fields
-    private readonly ICrud<User> userService;
+    readonly ICrud<User> userService;
     string _searchText = string.Empty;
-    List<User> _all = [];
-    List<User> _users = [];
-    Task? task = null;
+
+    //-- list of user
+    List<User> _users = new List<User>();
+
+    //-- observable collections and items
+    ObservableUser? _selectedTask;
+    ObservableCollection<ObservableUser> _allUsers = new ObservableCollection<ObservableUser>();
+    ObservableCollection<ObservableUser> _filteredUsers = new ObservableCollection<ObservableUser>();
+
+    //-- public memeber for the collection view
+    public ObservableCollection<ObservableUser> Users { get; set; } = new ObservableCollection<ObservableUser>();
+
+    //-- load task
+    Task? loadUsersTask = null;
+    ObservableUser? _selectedUser;
     #endregion
 
     #region Constructors
@@ -25,34 +38,23 @@ public class UsersListViewModel : ViewModelBase
     {
         // inject service from dependency injection
         this.userService = userService;
-        this.userService.Init().ContinueWith(t =>
-        {
-            if (t.IsFaulted)
-            {
-                ErrorText = "Failed to initialize user service.";
-                HasError = true;
-            }
-            else
-            {
-                // Load initial data
-                task = Task();
-            }
-        });
 
         // initialize commands
-        AllUsersCommand = new Command(async () => await OnAllUsersCommand());
-        FilterUsersCommand = new Command<string>(async (query) => await OnFilterUserCommand());
-        DeleteUserCommand = new Command<User>(async (user) => await OnDeleteUserCommand(user));
-        AddUserCommand = new Command<User>(async (user) => await OnAddUserCommand(user));
-        GetUserCommand = new Command<User>(async (user) => await OnGetUserCommand(user));
-        SearchUsersCommand = new Command(async () => await OnSearchUsersCommand());
-        ReloadCommand = new Command(async () => await OnReloadCommand());
-        ClearFilterCommand = new Command(() => SearchText = string.Empty);
+        LoadUsersCommand = new Command(async () => await OnLoadUsersCommand());
+        FilterUsersCommand = new Command<string>(async (query) => await OnFilterUserCommand(query));
+        ClearFilterCommand = new Command(async () => await OnFilterUserCommand(string.Empty), () => string.IsNullOrEmpty(SearchText) && !IsBusy);
+        DeleteUserCommand = new Command<ObservableUser>(async (user) => await OnDeleteUserCommand(user));
+        ShowUserDetailsCommand = new Command(async () => await OnShowUserDetailsCommand());
+        AddUserCommand = new Command(async () => await OnAddUserCommand());
+
+        //-- load users from service
+        loadUsersTask = OnLoadUsersCommand();
     }
+
     #endregion
 
     #region Properties
-
+    //-- Font Icons
     public string FONT_SEARCH => FontHelper.Search;
     public string ICON_DELETE => FontHelper.Delete;
     public string ICON_EDIT => FontHelper.Edit;
@@ -60,6 +62,7 @@ public class UsersListViewModel : ViewModelBase
     public string ICON_LOAD => FontHelper.Front_loader;
     public string ICON_REFRESH => FontHelper.Refresh;
 
+    //-- Filter and selected user
     public string SearchText
     {
         get => _searchText;
@@ -72,158 +75,105 @@ public class UsersListViewModel : ViewModelBase
             }
         }
     }
-    public ObservableCollection<User> Users { get; set; } = [];
+    public ObservableUser? SelectedUser
+    {
+        get => _selectedUser;
+        set
+        {
+            if (_selectedUser != value)
+            {
+                _selectedUser = value;
+                OnPropertyChanged();
+            }
+        }
+    }
     #endregion
 
     #region Commands
-    public ICommand AllUsersCommand { get; }
+    public ICommand LoadUsersCommand { get; }
     public ICommand DeleteUserCommand { get; }
     public ICommand AddUserCommand { get; }
-    public ICommand GetUserCommand { get; }
-    public ICommand SearchUsersCommand { get; }
+    public ICommand ShowUserDetailsCommand { get; }
     public ICommand ClearFilterCommand { get; }
-    public ICommand ReloadCommand { get; }
     public ICommand FilterUsersCommand { get; }
 
     #endregion
 
     #region Methods & Command Events
 
-    private async Task OnReloadCommand()
-    {
-        IsBusy = true;
-        this._users = _all;
-        if (!string.IsNullOrEmpty(SearchText))
-        {
-            _users = await this.userService.Filter(u => u.FullName.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                                                        ||
-                                                        u.Email.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                                                        ||
-                                                        u.Phone.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                                                        ||
-                                                        u.Address.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                                                        );
-        }
-
-            if (_users != null)
-        {
-            Users.Clear();
-            foreach (var item in _users)
-                Users.Add(item);
-        }
-        else
-        {
-            ErrorText = "Failed to load users.";
-            HasError = true;
-        }
-    }
-    private async Task OnAllUsersCommand()
-    {
-        this._users = await this.userService.All();
-        if (_users != null)
-        {
-            Users.Clear();
-            foreach (var item in _users)
-                Users.Add(item);
-        }
-        else
-        {
-            ErrorText = "Failed to load users.";
-            HasError = true;
-        }
-    }
-    private async Task OnSearchUsersCommand()
-    {
-        this._users = await this.userService.All();
-        if (_users != null)
-        {
-            Users.Clear();
-            foreach (var item in _users)
-                Users.Add(item);
-        }
-        else
-        {
-            ErrorText = "Failed to load users.";
-            HasError = true;
-        }
-    }
-
-    private async Task OnFilterUserCommand()
-    {
-        IsBusy = true;
-
-        if (!string.IsNullOrEmpty(SearchText))
-        {
-            _users = await this.userService.Filter(u => u.FullName.Contains(SearchText, StringComparison.OrdinalIgnoreCase) 
-                                                        ||
-                                                        u.Email.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                                                        ||
-                                                        u.Phone.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                                                        ||
-                                                        u.Address.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-                                                        );
-
-            Users.Clear();
-            foreach (var item in _users)
-            {
-                Users.Add(item);
-            }
-        }
-        IsBusy = false;
-    }
-
-    private async Task OnDeleteUserCommand(User obj)
-    {
-        if (_users != null)
-        {
-            await this.userService.Remove(obj);
-            Users.Remove(obj);
-
-        }
-        else
-        {
-            ErrorText = "Failed to load users.";
-            HasError = true;
-        }
-    }
-    private async Task OnGetUserCommand(User obj)
-    {
-        if (_users != null)
-        {
-            await this.userService.Get(obj.UserId);
-        }
-        else
-        {
-            ErrorText = "Failed to get user.";
-            HasError = true;
-        }
-    }
-    private async Task OnAddUserCommand(User obj)
-    {
-        await Shell.Current.GoToAsync("/AddUserPage");
-    }
-
-    private async Task? Task()
+    /// <summary>
+    /// Loads User tasks from the service.
+    /// </summary>
+    public async Task OnLoadUsersCommand()
     {
         IsBusy = true;
         try
         {
-            _all = await userService.All();
             Users.Clear();
-            foreach (var item in _all)
-                Users.Add(item);
+            _filteredUsers.Clear();
+            await userService.Init();
+            _users = await userService.All();
+            foreach (var user in _users)
+            {
+                Users.Add(new ObservableUser(user));
+            }
+            IsBusy = false;
+            HasError = false;
         }
-        catch (Exception ex)
+        catch
         {
-            Console.WriteLine("Error Loading users");
-            ErrorText = ex.Message;
+            await Application.Current!.Windows[0].Page!.DisplayAlert("תקלה בטעינת נתוני משתמשי מערכת", Messages.LoginError, "אישור");
             HasError = true;
         }
         finally
         {
+            IsBusy = false;
+        }
+    }
+    private async Task OnFilterUserCommand(string query)
+    {
+        IsBusy = true;
+        await Task.Delay(500);
+        if (!string.IsNullOrEmpty(query))
+        {
+            _filteredUsers = new ObservableCollection<ObservableUser>(_allUsers.Where(u => u.FullName.Contains(query, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Email.Contains(query, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Phone.Contains(query, StringComparison.OrdinalIgnoreCase)
+                                                        ||
+                                                        u.Address.Contains(query, StringComparison.OrdinalIgnoreCase)
+                                                        ));
+            Application.Current?.Dispatcher.Dispatch(() =>
+            {
+                Users.Clear();
+                foreach (var _user in _filteredUsers)
+                {
+                    Users.Add(_user);
+                }
+            });
 
         }
         IsBusy = false;
+    }
+    private async Task OnDeleteUserCommand(ObservableUser user)
+    {
+        if (user == null) return;
+        await this.userService.Remove(user.ToUser());
+        Users.Remove(user);
+    }
+    private async Task OnShowUserDetailsCommand()
+    {
+        if (SelectedUser == null)
+            return;
+
+        Dictionary<string, object> param = new Dictionary<string, object>();
+        param.Add("selectedUser", SelectedUser!.ToUser());
+        await Shell.Current.GoToAsync("UsersList/UserDetails", param);
+    }
+    private async Task OnAddUserCommand()
+    {
+        await Shell.Current.GoToAsync("UsersList/AddUser");
     }
     #endregion
 }

@@ -4,10 +4,11 @@
              x:Class="FinalProject.Views.User.UsersList"
              xmlns:views="clr-namespace:FinalProject.Views"
              xmlns:models="clr-namespace:FinalProject.Classes.Models"
+             xmlns:observables_models="clr-namespace:FinalProject.Classes.Models.Obsevables"
              xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.User"
              xmlns:converters="clr-namespace:FinalProject.Classes.Converters"  
              x:DataType="viewmodels:UsersListViewModel"
-             Title="Users List">
+             Title="{Binding Title}">
     <!-- Resources-->
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -16,83 +17,89 @@
     </ContentPage.Resources>
 
     <!-- Page -->
-    <Grid Margin="15"   
-      RowDefinitions=".1*, .5*, .1*">
-        <!-- Search bar -->
-        <Border  
-               Grid.Row="0"  
-               Padding="8"  
-               BackgroundColor="#F5F5F5"  
-               Margin="0,0,0,10">
-            <Grid ColumnDefinitions="Auto, *, Auto, Auto" VerticalOptions="Center">
-                <!-- Search Icon -->
-                <Image  
-                   Source="search_icon.png"  
-                   WidthRequest="24"  
-                   HeightRequest="24"  
-                   VerticalOptions="Center" />
-                <!-- Search Bar -->
-                <SearchBar  
-                   Grid.Column="1"  
-                   Placeholder="חפש משתמש ברשימה"  
-                   Text="{Binding SearchText}"
-                   SearchCommand="{Binding FilterUsersCommand}"
-                   FontSize="16"  
-                   Margin="0"  
-                   VerticalOptions="Center" />
-                <!-- Clear Button -->
-                <Button  
-                   Grid.Column="2"  
-                   Command="{Binding ClearFilterCommand}"  
-                   FontFamily="MaterialSymbols"  
-                   Text="{Binding ICON_CLEAR}"  
-                   WidthRequest="44"  
-                   HeightRequest="44"  
-                   CornerRadius="22"  
-                   Padding="0"  
-                   VerticalOptions="Center" />
-                <!-- Reload Button -->
-                <Button  
-                   Grid.Column="3"  
-                   Command="{Binding AllUsersCommand}"  
-                   FontFamily="MaterialSymbols"  
-                   Text="{Binding ICON_LOAD}"   
-                   WidthRequest="44"  
-                   HeightRequest="44"  
-                   CornerRadius="22"  
-                   Padding="0"  
-                   VerticalOptions="Center" />
-            </Grid>
+    <Grid Margin="15" RowDefinitions=".1*,.9*,auto">
+        <Border Stroke="Transparent">
+            <HorizontalStackLayout>
+                <SearchBar
+                    Placeholder="חפש משימה"
+                    SearchCommand="{Binding FilterUsersCommand;}"
+                    SearchCommandParameter="{Binding Source={x:RelativeSource Self}, x:DataType=SearchBar, Path=Text}"
+                    Text="{Binding SearchText, Mode=TwoWay}"
+                    WidthRequest="280" />
+                <Button
+                    Background="Transparent"
+                    Command="{Binding ClearFilterCommand}"
+                    FontFamily="MaterialSymbols"
+                    FontSize="25"
+                    Text="{StaticResource IconFilter_alt_off}"
+                    TextColor="BlueViolet" />
+            </HorizontalStackLayout>
         </Border>
-        <!-- Task Collection -->
-        <RefreshView Grid.Row="1"   
-                 Command="{Binding ReloadCommand}"  
-                  IsRefreshing="{Binding IsBusy}">
-            <CollectionView x:Name="UsersCollectionView"  
-                            ItemsSource="{Binding Users}"  
-                            SelectionMode="None">
-                <CollectionView.EmptyView>
+        <RefreshView
+            Grid.Row="1"
+            Command="{Binding LoadUsersCommand}"
+            IsRefreshing="{Binding IsBusy}">
+            <CollectionView
+                x:Name="usersCollectionView"
+                ItemsSource="{Binding Users}"
+                SelectedItem="{Binding SelectedUser}"
+                SelectionChangedCommand="{Binding ShowUserDetailsCommand}"
+                SelectionMode="Single">
+                <CollectionView.Header>
                     <StackLayout>
-                        <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="לא נמצאו רשומות"></Label>
-                        <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="גרור כלפי מטה לרענון"></Label>
-                        <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontFamily="MaterialSymbols" Text="{Binding ICON_REFRESH}"   ></Label>
+                        <Label FontSize="24" Text="רשימת משתמשים" />
+                    </StackLayout>
+                </CollectionView.Header>
+                <CollectionView.Footer>
+                    <Label Text="כותרת תחתית" />
+                </CollectionView.Footer>
+                <!--  תצוגה ריקה  -->
+                <CollectionView.EmptyView>
+                    <StackLayout
+                        Padding="20"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                        <Label
+                            HorizontalTextAlignment="Center"
+                            Text="לא נמצאו משימות."
+                            TextColor="Gray" />
+                        <Label
+                            HorizontalTextAlignment="Center"
+                            Text="גרור כלפי מטה לרענון."
+                            TextColor="Gray" />
                     </StackLayout>
                 </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:User">
+
+                    <DataTemplate x:DataType="observables_models:ObservableUser">
                         <SwipeView>
+                            <!--  כיוון גרירה  -->
                             <SwipeView.RightItems>
-                                <SwipeItem  
-                                       Text="מחיקה"  
-                                       BackgroundColor="IndianRed"  
-                                       IconImageSource="delete_icon.png"  
-                                       CommandParameter="{Binding .}"  
-                                       Command="{Binding BindingContext.DeleteUserCommand, Source={x:Reference UsersCollectionView}}" />
-                                <SwipeItem  
-                                   Text="צפייה"  
-                                   BackgroundColor="LightSkyBlue"  
-                                   IconImageSource="view_icon.png" />
+                                <!--  שימוש בתמונה וטקסט  -->
+                                <SwipeItem
+                                    Command="{Binding Path=DeleteUserCommand, 
+                                                      Source={x:RelativeSource AncestorType={x:Type viewmodels:UsersListViewModel}, 
+                                                      Mode=FindAncestorBindingContext}, 
+                                                      x:DataType='viewmodels:UsersListViewModel'}"
+                                                      CommandParameter="{Binding .}"
+                                    Text="מחיקה">
+                                    <!--  שימוש בICONS  -->
+                                    <SwipeItem.IconImageSource>
+                                        <FontImageSource Glyph="{StaticResource IconDelete}">
+                                            <FontImageSource.FontFamily>MaterialSymbols</FontImageSource.FontFamily>
+                                        </FontImageSource>
+                                    </SwipeItem.IconImageSource>
+                                </SwipeItem>
+                                <SwipeItem
+                                    Command="{Binding Path=ShowUserDetailsCommand, 
+                                                      Source={x:RelativeSource AncestorType={x:Type viewmodels:UsersListViewModel}}, 
+                                                       x:DataType='viewmodels:UsersListViewModel'}"
+                                    CommandParameter="{Binding .}"
+                                    IconImageSource="view.png"
+                                    Text="צפייה" />
                             </SwipeView.RightItems>
+
+                            <!--  Use a Grid inside a Border for a modern card view  -->
                             <Border  
                                Margin="5"  
                                Padding="10"  
@@ -117,26 +124,26 @@
                                     <!-- User Details -->
                                     <VerticalStackLayout>
                                         <Label  
-                                               Text="{Binding FullName}"  
-                                               FontAttributes="Bold"  
-                                               FontSize="18"  
-                                               TextColor="Black" />
+                                        Text="{Binding FullName}"  
+                                        FontAttributes="Bold"  
+                                        FontSize="18"  
+                                        TextColor="Black" />
                                         <Label  
-                                               Text="{Binding Email}"  
-                                               FontSize="14"  
-                                               TextColor="Gray" />
+                                        Text="{Binding Email}"  
+                                        FontSize="14"  
+                                        TextColor="Gray" />
                                         <Label  
-                                               Text="{Binding Phone}"  
-                                               FontSize="14"  
-                                               TextColor="DimGray" />
+                                        Text="{Binding Phone}"  
+                                        FontSize="14"  
+                                        TextColor="DimGray" />
                                         <Label  
-                                               Text="{Binding Address}"  
-                                               FontSize="13"  
-                                               TextColor="DarkGray" />
+                                        Text="{Binding Address}"  
+                                        FontSize="13"  
+                                        TextColor="DarkGray" />
                                         <Label  
-                                               Text="{Binding BirthDate, StringFormat='{0:dd/MM/yyyy}'}"  
-                                               FontSize="13"  
-                                               TextColor="DarkGray" />
+                                        Text="{Binding BirthDate, StringFormat='{0:dd/MM/yyyy}'}"  
+                                        FontSize="13"  
+                                        TextColor="DarkGray" />
                                     </VerticalStackLayout>
                                 </HorizontalStackLayout>
                             </Border>

@@ -6,7 +6,7 @@
     xmlns:views="clr-namespace:FinalProject.Views"
     xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.Login"
     x:DataType="viewmodels:LoginViewModel"
-    Title="כניסה למערכת"
+    Title="{Binding Title}"
     FlowDirection="RightToLeft"
     IsBusy="{Binding IsBusy}">
     <VerticalStackLayout

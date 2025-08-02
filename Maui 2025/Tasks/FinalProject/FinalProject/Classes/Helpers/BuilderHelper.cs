@@ -26,9 +26,10 @@ public static class BuilderHelperExtensions
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<AddUser>();
         builder.Services.AddTransient<UsersList>();
+        builder.Services.AddTransient<UserDetails>();
 
         builder.Services.AddSingleton<AppShellUser>();
-        builder.Services.AddTransient<AppShellAdmin>();
+        builder.Services.AddSingleton<AppShellAdmin>();
 
 
         return builder;
@@ -38,6 +39,7 @@ public static class BuilderHelperExtensions
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<UsersListViewModel>();
         builder.Services.AddTransient<AddUserViewModel>();
+        builder.Services.AddTransient<UserDetailsViewModel>();
 
         builder.Services.AddSingleton<AppShellViewModel>();
 

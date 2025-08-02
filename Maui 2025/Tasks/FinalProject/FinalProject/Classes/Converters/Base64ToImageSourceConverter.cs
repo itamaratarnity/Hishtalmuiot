@@ -16,7 +16,7 @@ public class Base64ToImageSourceConverter : IValueConverter
         }
         catch
         {
-            return null;
+            return string.Empty;
         }
     }
 
