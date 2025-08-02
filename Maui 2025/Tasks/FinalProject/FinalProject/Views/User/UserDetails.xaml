@@ -4,8 +4,15 @@
              x:Class="FinalProject.Views.User.UserDetails"
              xmlns:views="clr-namespace:FinalProject.Views"
              xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.User"
+             xmlns:converters="clr-namespace:FinalProject.Classes.Converters"  
              x:DataType="viewmodels:UserDetailsViewModel"
              Title="{Binding Title}">
+    <!-- Resources-->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:Base64ToImageSourceConverter x:Key="Base64ToImageSourceConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
     <!--  רקע הדף, מועתק מהדפים האחרים לשמירה על אחידות  -->
     <ContentPage.Background>

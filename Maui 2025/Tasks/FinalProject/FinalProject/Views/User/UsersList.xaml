@@ -43,7 +43,6 @@
                 x:Name="usersCollectionView"
                 ItemsSource="{Binding Users}"
                 SelectedItem="{Binding SelectedUser}"
-                SelectionChangedCommand="{Binding ShowUserDetailsCommand}"
                 SelectionMode="Single">
                 <CollectionView.Header>
                     <StackLayout>
