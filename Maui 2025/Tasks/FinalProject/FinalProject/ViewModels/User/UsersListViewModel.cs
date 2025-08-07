@@ -13,7 +13,7 @@ using System.Windows.Input;
 public class UsersListViewModel : ViewModelBase
 {
     #region Fields
-    readonly ICrud<User> userService;
+    readonly ICrud<User> service;
     string _searchText = string.Empty;
 
     //-- list of user
@@ -33,11 +33,11 @@ public class UsersListViewModel : ViewModelBase
     #endregion
 
     #region Constructors
-    public UsersListViewModel(ICrud<User> userService) :
+    public UsersListViewModel(ICrud<User> service) :
         base(Messages.UserListTitle)
     {
         // inject service from dependency injection
-        this.userService = userService;
+        this.service = service;
 
         // initialize commands
         LoadUsersCommand = new Command(async () => await OnLoadUsersCommand());
@@ -111,8 +111,8 @@ public class UsersListViewModel : ViewModelBase
         {
             Users.Clear();
             _filteredUsers.Clear();
-            await userService.Init();
-            _users = await userService.All();
+            await service.Init();
+            _users = await service.All();
             foreach (var user in _users)
             {
                 Users.Add(new ObservableUser(user));
@@ -159,7 +159,7 @@ public class UsersListViewModel : ViewModelBase
     private async Task OnDeleteUserCommand(ObservableUser user)
     {
         if (user == null) return;
-        await this.userService.Remove(user.ToUser());
+        await this.service.Remove(user.ToUser());
         Users.Remove(user);
     }
     private async Task OnShowUserDetailsCommand()

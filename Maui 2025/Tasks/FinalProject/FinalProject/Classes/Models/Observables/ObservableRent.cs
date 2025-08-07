@@ -1,0 +1,73 @@
+﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+
+namespace FinalProject.Classes.Models.Obsevables
+{
+    public class ObservableRent : INotifyPropertyChanged
+    {
+        #region Fields
+        Rent? rent;
+        #endregion
+
+        #region Constructors
+        public ObservableRent(Rent rent)
+        {
+            this.rent = rent ?? throw new ArgumentNullException(nameof(rent), "Rent cannot be null");
+        }
+        #endregion
+
+        #region Properties
+        public event PropertyChangedEventHandler? PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        public string CarId
+        {
+            get => rent!.CarId;
+            set
+            {
+                rent!.CarId = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public string UserId
+        {
+            get => rent!.UserId;
+            set
+            {
+                rent!.UserId = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public DateTime RentDate
+        {
+            get => rent!.RentDate;
+            set
+            {
+                rent!.RentDate = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public DateTime ReturnDate
+        {
+            get => rent!.ReturnDate;
+            set
+            {
+                rent!.ReturnDate = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public Rent? ToRent()
+        {
+            return rent;
+        }
+        #endregion
+    }
+}

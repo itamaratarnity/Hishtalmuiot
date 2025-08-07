@@ -77,7 +77,7 @@ namespace FinalProject.Classes.Models.Obsevables
                 OnPropertyChanged();
             }
         }
-        public DateOnly BirthDate
+        public DateTime BirthDate
         {
             get => user!.BirthDate;
             set

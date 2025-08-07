@@ -8,7 +8,7 @@ namespace FinalProject.ViewModels.User;
 public class UserDetailsViewModel: ViewModelBase, IQueryAttributable
 {
     #region Fields
-    ICrud<FinalProject.Classes.Models.User> service;
+    ICrud<Classes.Models.User> service;
     private ObservableUser _user = new ObservableUser(new Classes.Models.User());
     #endregion
 
@@ -36,7 +36,7 @@ public class UserDetailsViewModel: ViewModelBase, IQueryAttributable
     }
     #endregion
     #region Constructors
-    public UserDetailsViewModel(ICrud<FinalProject.Classes.Models.User> service) : 
+    public UserDetailsViewModel(ICrud<Classes.Models.User> service) : 
         base(Messages.UserDetailsMessage)
     {
         this.service = service;

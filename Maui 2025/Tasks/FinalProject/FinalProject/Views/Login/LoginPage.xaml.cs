@@ -5,9 +5,9 @@ namespace FinalProject.Views;
 
 public partial class LoginPage : ContentPage
 {
-	public LoginPage(LoginViewModel vm)
+	public LoginPage(IServiceProvider serviceProvider)
 	{
 		InitializeComponent();
-		BindingContext = vm ;
+        BindingContext = serviceProvider.GetRequiredService<LoginViewModel>();
 	}
 }

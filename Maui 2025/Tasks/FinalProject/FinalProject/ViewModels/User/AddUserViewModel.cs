@@ -8,10 +8,10 @@ using FinalProject.ViewModels.Common;
 public class AddUserViewModel : ViewModelBase
 {
     #region Fields
-    ICrud<User> service;
+    IDataService service;
     #endregion
     #region Constructors
-    public AddUserViewModel(ICrud<User> service) :base(Messages.AddUserMessage)
+    public AddUserViewModel(IDataService service) :base(Messages.AddUserMessage)
     {
         this.service = service;
     }

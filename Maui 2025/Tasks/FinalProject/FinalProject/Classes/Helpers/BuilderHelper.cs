@@ -47,8 +47,9 @@ public static class BuilderHelperExtensions
     }
     public static MauiAppBuilder AddServices(this MauiAppBuilder builder)
     {
-        builder.Services.AddScoped<ILogin, LoginUserService>();
-        builder.Services.AddScoped<ICrud<User>, MockUserService>();
+        builder.Services.AddSingleton<LoginService>();
+        builder.Services.AddSingleton<ICrud<User>, UserDataService>();
+        builder.Services.AddSingleton<IDataService, SQLiteService>();
         return builder;
     }
 }

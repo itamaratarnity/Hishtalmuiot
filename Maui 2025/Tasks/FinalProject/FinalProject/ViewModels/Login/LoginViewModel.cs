@@ -4,14 +4,16 @@ using FinalProject.AppShells;
 using FinalProject.Classes.Common;
 using FinalProject.Classes.Models;
 using FinalProject.Classes.Services.Common;
+using FinalProject.Classes.Services.Users;
 using FinalProject.ViewModels.AppShell;
 using FinalProject.ViewModels.Common;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows.Input;
 
 public class LoginViewModel : ViewModelBase
 {
     #region Fields
-    ILogin service;
+    LoginService service;
     IServiceProvider provider;
     private string? _userName;
     private string? _password;
@@ -56,11 +58,11 @@ public class LoginViewModel : ViewModelBase
     #endregion
 
     #region Constructors
-    public LoginViewModel(ILogin service, IServiceProvider provider) :
+    public LoginViewModel(IServiceProvider serviceProvider) :
         base(Messages.LoginTitle)
     {
-        this.provider = provider;
-        this.service = service;
+        this.provider = serviceProvider;
+        this.service = serviceProvider.GetRequiredService<LoginService>();
         LoginCommand = new Command(async () => await Login(), CanLogin);
         _task = LoadDataFromStorage();
     }
@@ -77,24 +79,40 @@ public class LoginViewModel : ViewModelBase
     }
     private async Task Login()
     {
-        IsBusy = true;
-        bool found = await service.Login(UserName!, Password!);
-        if (found)
+        try
         {
-            await SecureStorage.Default.SetAsync("userName", UserName!);
+            IsBusy = true;
+            bool found = await service.Login(UserName!, Password!);
+            if (found)
+            {
+                await SecureStorage.Default.SetAsync("userName", UserName!);
 
-            App app = (App)Application.Current!;
-            User? user = await service.GetUser(UserName!);
-            app.CurrentUser = user; 
-            AppShellViewModel shellVm = provider.GetService<AppShellViewModel>()!;
-            if (user!.IsAdmin == true)
-                Application.Current!.Windows[0].Page = new AppShellAdmin(shellVm);
+                App app = (App)Application.Current!;
+                User? user = await service.GetUser(UserName!);
+                if (user ==null)
+                {
+                    await Application.Current!.Windows[0].Page!.DisplayAlert("סיסמא או שם משתמש לא נכונים", Messages.LoginError, "אישור");
+                    IsBusy = false;
+                    return;
+                }
+                app.CurrentUser = user;
+                AppShellViewModel shellVm = provider.GetService<AppShellViewModel>()!;
+                if (user!.IsAdmin == true)
+                    Application.Current!.Windows[0].Page = new AppShellAdmin(shellVm);
+                else
+                    Application.Current!.Windows[0].Page = new AppShellUser(shellVm);
+            }
             else
-                Application.Current!.Windows[0].Page = new AppShellUser(shellVm);
+                await Application.Current!.Windows[0].Page!.DisplayAlert("חיבור כושל", Messages.LoginError, "אישור");
+            IsBusy = false;
         }
-        else
-            await Application.Current!.Windows[0].Page!.DisplayAlert("חיבור כושל", Messages.LoginError, "אישור");
-        IsBusy = false;
+        catch (Exception ex)
+        {
+
+            Console.WriteLine(ex.Message);
+            IsBusy = false;
+        }
+   
     }
     #endregion
 }
