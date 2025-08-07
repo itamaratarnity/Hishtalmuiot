@@ -25,7 +25,16 @@
                     SearchCommand="{Binding FilterUsersCommand;}"
                     SearchCommandParameter="{Binding Source={x:RelativeSource Self}, x:DataType=SearchBar, Path=Text}"
                     Text="{Binding SearchText, Mode=TwoWay}"
-                    WidthRequest="280" />
+                    WidthRequest="200" />
+                <Button
+                    Background="Transparent"
+                    Command="{Binding FilterUsersCommand}"
+                    FontFamily="MaterialSymbols"
+                    FontSize="25"
+                    Text="{StaticResource IconScan}"
+                    TextColor="BlueViolet" />
+
+                
                 <Button
                     Background="Transparent"
                     Command="{Binding ClearFilterCommand}"

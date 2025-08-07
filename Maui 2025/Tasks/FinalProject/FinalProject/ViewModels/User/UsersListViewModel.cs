@@ -41,8 +41,8 @@ public class UsersListViewModel : ViewModelBase
 
         // initialize commands
         LoadUsersCommand = new Command(async () => await OnLoadUsersCommand());
-        FilterUsersCommand = new Command<string>(async (query) => await OnFilterUserCommand(query));
-        ClearFilterCommand = new Command(async () => await OnFilterUserCommand(string.Empty), () => string.IsNullOrEmpty(SearchText) && !IsBusy);
+        FilterUsersCommand = new Command(async () => await OnFilterUserCommand());
+        ClearFilterCommand = new Command(async () => await OnClearCommand());
         DeleteUserCommand = new Command<ObservableUser>(async (user) => await OnDeleteUserCommand(user));
         ShowUserDetailsCommand = new Command(async () => await OnShowUserDetailsCommand());
         AddUserCommand = new Command(async () => await OnAddUserCommand());
@@ -111,12 +111,17 @@ public class UsersListViewModel : ViewModelBase
         {
             Users.Clear();
             _filteredUsers.Clear();
+            _allUsers.Clear();
             await service.Init();
             _users = await service.All();
             foreach (var user in _users)
             {
+                _allUsers.Add(new ObservableUser(user));
+            }
+            foreach (var user in _allUsers)
+            {
                 if (Users.Count(Users => Users.Email == user.Email) == 0)
-                    Users.Add(new ObservableUser(user));
+                    Users.Add(user);
             }
             IsBusy = false;
             HasError = false;
@@ -131,26 +136,41 @@ public class UsersListViewModel : ViewModelBase
             IsBusy = false;
         }
     }
-    private async Task OnFilterUserCommand(string query)
+
+    private async Task OnClearCommand()
+    {
+        IsBusy = true;
+        Application.Current?.Dispatcher.Dispatch(() =>
+        {
+            Users.Clear();
+            foreach (var _user in _users)
+            {
+                Users.Add(new ObservableUser(_user));
+            }
+        });
+        IsBusy = false;
+    }
+    private async Task OnFilterUserCommand()
     {
         IsBusy = true;
         await Task.Delay(500);
-        if (!string.IsNullOrEmpty(query))
+        if (!string.IsNullOrEmpty(SearchText))
         {
-            _filteredUsers = new ObservableCollection<ObservableUser>(_allUsers.Where(u => u.FullName.Contains(query, StringComparison.OrdinalIgnoreCase)
+            _filteredUsers = new ObservableCollection<ObservableUser>(_allUsers.Where(u => u.FullName.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
                                                         ||
-                                                        u.Email.Contains(query, StringComparison.OrdinalIgnoreCase)
+                                                        u.Email.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
                                                         ||
-                                                        u.Phone.Contains(query, StringComparison.OrdinalIgnoreCase)
+                                                        u.Phone.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
                                                         ||
-                                                        u.Address.Contains(query, StringComparison.OrdinalIgnoreCase)
+                                                        u.Address.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
                                                         ));
             Application.Current?.Dispatcher.Dispatch(() =>
             {
                 Users.Clear();
                 foreach (var _user in _filteredUsers)
                 {
-                    Users.Add(_user);
+                    if (Users.Count(u=>u.Email == _user.Email) == 0)
+                        Users.Add(_user);
                 }
             });
 
