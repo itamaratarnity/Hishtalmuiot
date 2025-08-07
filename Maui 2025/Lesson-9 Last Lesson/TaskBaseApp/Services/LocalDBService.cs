@@ -57,6 +57,7 @@ public class LocalDBService
             await database.CreateTableAsync<UrgencyLevel>();
             await database.CreateTableAsync<UserTaskDTO>();
             await database.CreateTableAsync<TaskCommentDTO>();
+            await LoadSampleDataAsync();
         }
         catch (Exception ex)
         {
@@ -202,10 +203,10 @@ public class LocalDBService
 
     public async Task<List<UserTask>> GetTasks(int userId)
     {
-        await Init();
         try
         {
-            var DtOTasks = await database.GetAllWithChildrenAsync<UserTaskDTO>(task=> task.UserId == userId, recursive: true);
+            await Init();
+            var DtOTasks = await database.GetAllWithChildrenAsync<UserTaskDTO>(task=> task.UserId == userId);
             return DtOTasks.Select(t => new UserTask(t)).ToList();
         }
         catch (Exception ex)
@@ -215,5 +216,34 @@ public class LocalDBService
         }
 
     }
+
+    public async Task DeleteTaskAsync(UserTask userTask)
+    {
+        try
+        {
+            await Init();
+            await database.DeleteAsync(new UserTaskDTO(userTask), true);
+            
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+
+    public async Task DeleteTaskAsync1(UserTask userTask)
+    {
+        try
+        {
+            await Init();
+            var toDelete = await database.GetAllWithChildrenAsync<UserTaskDTO>(task=> task.TaskId == userTask.TaskId, recursive: true);
+            await database.DeleteAsync(toDelete, true);
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+
 }
 #endregion

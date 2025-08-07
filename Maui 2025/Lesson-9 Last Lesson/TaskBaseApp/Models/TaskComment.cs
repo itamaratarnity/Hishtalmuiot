@@ -49,7 +49,6 @@ namespace TaskBaseApp.Models
         public TaskComment(TaskCommentDTO taskCommentDTO)
         {
             CommentId = taskCommentDTO.CommentId;
-            Task = taskCommentDTO.Task != null ? new UserTask(taskCommentDTO.Task) : null;
             Comment = taskCommentDTO.Comment;
             CommentDate = new DateOnly(taskCommentDTO.CommentDate.Year, taskCommentDTO.CommentDate.Month, taskCommentDTO.CommentDate.Day);
         }

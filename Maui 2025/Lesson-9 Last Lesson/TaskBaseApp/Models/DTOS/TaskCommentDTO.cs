@@ -27,7 +27,7 @@ namespace TaskBaseApp.Models.DTOS
 		/// המשימה המשויכת לתגובה.
 		/// </summary>
 		/// 
-		[ManyToMany(typeof(UserTaskDTO), CascadeOperations = CascadeOperation.CascadeRead)]
+		[ManyToOne(CascadeOperations = CascadeOperation.CascadeRead)]
         public UserTaskDTO? Task
 		{
 			get; set;
@@ -56,8 +56,6 @@ namespace TaskBaseApp.Models.DTOS
         public TaskCommentDTO(TaskComment taskComment)
         {
             CommentId = taskComment.CommentId;
-            TaskId = taskComment!.Task!.TaskId;
-            //Task = taskComment.Task != null ? new UserTaskDTO(taskComment.Task) : null;
             Comment = taskComment.Comment;
             CommentDate = (DateTime) taskComment.CommentDate.ToDateTime(TimeOnly.MinValue) ;
 

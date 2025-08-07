@@ -139,7 +139,7 @@ public class UserTasksPageViewModel:ViewModelBase
 		FilterTaskCommand = new Command<string>(async (query) => await FilterTasks(query));
 		ClearFilterCommand = new Command(async () => await FilterTasks(string.Empty),()=>string.IsNullOrEmpty(SearchText)&&!IsLoading);
 		ChangeTaskDescriptionCommand = new Command(() => { if (Tasks.Count > 0) { Tasks[0].TaskDescription = "וואחד שינוי"; } });
-		DeleteTaskCommand = new Command<ObservableUserTask>(DeleteTask);
+		DeleteTaskCommand = new Command<ObservableUserTask>(async (usertask) => await DeleteTask(usertask));
 		ShowDetailsPageCommand = new Command(async () => await ShowDetails());
 		loadData =LoadUserTasksAsync();
 		SelectedTask = null;
@@ -226,10 +226,12 @@ public class UserTasksPageViewModel:ViewModelBase
 			IsBusy = false;
 		}
 	}
-	private void DeleteTask(ObservableUserTask task)
+	private async Task DeleteTask(ObservableUserTask task)
 	{
 		if (task == null) return; // Ensure task is not null
-		Tasks.Remove(task);
+
+		await LocalDBService.DeleteTaskAsync(task.ToUserTask());
+        Tasks.Remove(task);
 	}
 	#endregion
 }

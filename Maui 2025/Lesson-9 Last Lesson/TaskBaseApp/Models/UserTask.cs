@@ -38,7 +38,7 @@ public class UserTask
 	/// <summary>
 	/// תיאור המשימה.
 	/// </summary>
-	public string TaskDescription { get; set; } = null!;
+	public string TaskDescription { get; set; } = string.Empty;
 
 	/// <summary>
 	/// תאריך היעד לביצוע המשימה.
@@ -81,9 +81,10 @@ public class UserTask
         TaskDescription = userTaskDTO.TaskDescription;
         TaskDueDate = DateOnly.FromDateTime(userTaskDTO.TaskDueDate);
         TaskActualDate = userTaskDTO.TaskActualDate.HasValue ? DateOnly.FromDateTime(userTaskDTO.TaskActualDate.Value) : null;
-        TaskComments = userTaskDTO.TaskComments.Select(c => new TaskComment(c)).ToList();
         TaskImage = userTaskDTO.TaskImage;
+		TaskDescription = userTaskDTO.TaskDescription;
+        TaskComments = userTaskDTO?.TaskComments?.Select(c => new TaskComment(c)).ToList();
     }
 
-	
+
 }
