@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using TaskBaseApp.Models;
+using TaskBaseApp.Models.DTOS;
 
 
 namespace TaskBaseApp.Models;
@@ -71,6 +72,18 @@ public class UserTask
 	public UserTask()
 	{
 	}
+
+	public UserTask(UserTaskDTO userTaskDTO)
+	{
+        TaskId = userTaskDTO.TaskId;
+        User = userTaskDTO.User;
+        UrgencyLevel = userTaskDTO.UrgencyLevel;
+        TaskDescription = userTaskDTO.TaskDescription;
+        TaskDueDate = DateOnly.FromDateTime(userTaskDTO.TaskDueDate);
+        TaskActualDate = userTaskDTO.TaskActualDate.HasValue ? DateOnly.FromDateTime(userTaskDTO.TaskActualDate.Value) : null;
+        TaskComments = userTaskDTO.TaskComments.Select(c => new TaskComment(c)).ToList();
+        TaskImage = userTaskDTO.TaskImage;
+    }
 
 	
 }

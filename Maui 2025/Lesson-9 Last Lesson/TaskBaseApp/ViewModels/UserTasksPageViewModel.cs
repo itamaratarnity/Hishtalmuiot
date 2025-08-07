@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using TaskBaseApp.Models;
 using TaskBaseApp.Service;
+using TaskBaseApp.Services;
 
 namespace TaskBaseApp.ViewModels;
 
@@ -14,7 +15,8 @@ public class UserTasksPageViewModel:ViewModelBase
 {
 	// Add properties, commands, and methods for the UserTasksPage functionality
 	#region Fields
-	ITaskServices _taskService;// Service for task management
+	LocalDBService LocalDBService; // Service for local database operations
+    ITaskServices _taskService;// Service for task management
 	List<UserTask> userTask=new(); // Represents a User task
 	Task loadData;// Represents a task for loading data
 	ObservableUserTask? selectedTask;
@@ -125,10 +127,11 @@ public class UserTasksPageViewModel:ViewModelBase
 	
 	#endregion
 	#region Constructor
-	public UserTasksPageViewModel(ITaskServices services)
+	public UserTasksPageViewModel(ITaskServices services, LocalDBService localDBService)
 	{
 		// Initialize properties or commands here if needed
-		SearchText = string.Empty;
+		this.LocalDBService = localDBService;
+        SearchText = string.Empty;
 		UserId = 1;
 		_taskService = services;
 		Tasks = new();
@@ -193,7 +196,7 @@ public class UserTasksPageViewModel:ViewModelBase
 		{
 			userTask.Clear();
 			_allUserTasks.Clear();
-			userTask = await _taskService.GetTasks(UserId); // Assuming 1 is the User ID
+			userTask = await LocalDBService.GetTasks(UserId); // Assuming 1 is the User ID
 			if (userTask != null && userTask.Count > 0)
 			{
 				foreach (var task in userTask)

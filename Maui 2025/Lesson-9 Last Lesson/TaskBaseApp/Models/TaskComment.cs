@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using TaskBaseApp.Models;
+using TaskBaseApp.Models.DTOS;
 
 namespace TaskBaseApp.Models
 {
@@ -44,5 +45,13 @@ namespace TaskBaseApp.Models
 		public TaskComment()
 		{
 		}
-	}
+
+        public TaskComment(TaskCommentDTO taskCommentDTO)
+        {
+            CommentId = taskCommentDTO.CommentId;
+            Task = taskCommentDTO.Task != null ? new UserTask(taskCommentDTO.Task) : null;
+            Comment = taskCommentDTO.Comment;
+            CommentDate = new DateOnly(taskCommentDTO.CommentDate.Year, taskCommentDTO.CommentDate.Month, taskCommentDTO.CommentDate.Day);
+        }
+    }
 }

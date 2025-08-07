@@ -9,6 +9,7 @@ using TaskBaseApp.Models;
 using TaskBaseApp.Models.DTOS;
 using TaskBaseApp.Service;
 
+
 namespace TaskBaseApp.Services;
 
 //במצב אמת המחלקה הזו
@@ -199,5 +200,20 @@ public class LocalDBService
         }
     }
 
+    public async Task<List<UserTask>> GetTasks(int userId)
+    {
+        await Init();
+        try
+        {
+            var DtOTasks = await database.GetAllWithChildrenAsync<UserTaskDTO>(task=> task.UserId == userId, recursive: true);
+            return DtOTasks.Select(t => new UserTask(t)).ToList();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error retrieving tasks: {ex.Message}");
+            throw;
+        }
+
+    }
 }
 #endregion
