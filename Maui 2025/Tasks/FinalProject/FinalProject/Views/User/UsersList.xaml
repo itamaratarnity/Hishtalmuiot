@@ -21,7 +21,7 @@
         <Border Stroke="Transparent">
             <HorizontalStackLayout>
                 <SearchBar
-                    Placeholder="חפש משימה"
+                    Placeholder="חפש משתמש"
                     SearchCommand="{Binding FilterUsersCommand;}"
                     SearchCommandParameter="{Binding Source={x:RelativeSource Self}, x:DataType=SearchBar, Path=Text}"
                     Text="{Binding SearchText, Mode=TwoWay}"
@@ -49,9 +49,6 @@
                         <Label FontSize="24" Text="רשימת משתמשים" />
                     </StackLayout>
                 </CollectionView.Header>
-                <CollectionView.Footer>
-                    <Label Text="כותרת תחתית" />
-                </CollectionView.Footer>
                 <!--  תצוגה ריקה  -->
                 <CollectionView.EmptyView>
                     <StackLayout

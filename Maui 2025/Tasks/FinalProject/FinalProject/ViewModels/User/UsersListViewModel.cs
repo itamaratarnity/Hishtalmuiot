@@ -115,7 +115,8 @@ public class UsersListViewModel : ViewModelBase
             _users = await service.All();
             foreach (var user in _users)
             {
-                Users.Add(new ObservableUser(user));
+                if (Users.Count(Users => Users.Email == user.Email) == 0)
+                    Users.Add(new ObservableUser(user));
             }
             IsBusy = false;
             HasError = false;
