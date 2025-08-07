@@ -22,7 +22,7 @@ public class UserTaskDTO
     }
 
     [ForeignKey(typeof(User))]
-    public int Userid { get; set; }
+    public int UserId { get; set; }
 
     /// <summary>
     /// המשתמש המשויך למשימה.
@@ -51,7 +51,7 @@ public class UserTaskDTO
     /// <summary>
     /// תאריך היעד לביצוע המשימה.
     /// </summary>
-    public DateOnly TaskDueDate
+    public DateTime TaskDueDate
     {
         get; set;
     }
@@ -59,7 +59,7 @@ public class UserTaskDTO
     /// <summary>
     /// תאריך הביצוע בפועל של המשימה. יכול להיות ריק אם המשימה טרם הושלמה.
     /// </summary>
-    public DateOnly? TaskActualDate
+    public DateTime? TaskActualDate
     {
         get; set;
     }
@@ -69,7 +69,7 @@ public class UserTaskDTO
     /// </summary>
     /// 
     [OneToMany(CascadeOperations = CascadeOperation.CascadeRead | CascadeOperation.CascadeDelete)]
-    public List<TaskComment> TaskComments { get; set; } = new List<TaskComment>();
+    public List<TaskCommentDTO> TaskComments { get; set; } = new List<TaskCommentDTO>();
 
     /// <summary>
     /// כתובת URL של תמונה המשויכת למשימה.
@@ -86,15 +86,16 @@ public class UserTaskDTO
     public UserTaskDTO(UserTask t)
     {
         TaskId = t.TaskId;
-        Userid = t.User?.UserId ?? 0;
+        UserId = t.User?.UserId ?? 0;
         UrgencyLevelId = t.UrgencyLevel?.UrgencyLevelId ?? 0;
         User = t.User;
         UrgencyLevel = t.UrgencyLevel;
         TaskDescription = t.TaskDescription;
-        TaskDueDate = t.TaskDueDate;
+        TaskDueDate = t.TaskDueDate.ToDateTime(TimeOnly.MinValue);
         TaskImage = t.TaskImage;
-        TaskActualDate = t.TaskActualDate;
+        TaskActualDate = (DateTime) t.TaskActualDate?.ToDateTime(TimeOnly.MinValue);
         UrgencyLevel = t.UrgencyLevel;
+        TaskComments = t.TaskComments.Select(c => new TaskCommentDTO(c)).ToList();
     }
     
 

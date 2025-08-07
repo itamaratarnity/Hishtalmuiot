@@ -41,7 +41,7 @@ namespace TaskBaseApp.Models.DTOS
 		/// <summary>
 		/// תאריך יצירת התגובה.
 		/// </summary>
-		public DateOnly CommentDate
+		public DateTime CommentDate
 		{
 			get; set;
 		}
@@ -57,9 +57,9 @@ namespace TaskBaseApp.Models.DTOS
         {
             CommentId = taskComment.CommentId;
             TaskId = taskComment!.Task!.TaskId;
-            Task = taskComment.Task != null ? new UserTaskDTO(taskComment.Task) : null;
+            //Task = taskComment.Task != null ? new UserTaskDTO(taskComment.Task) : null;
             Comment = taskComment.Comment;
-            CommentDate = taskComment.CommentDate;
+            CommentDate = (DateTime) taskComment.CommentDate.ToDateTime(TimeOnly.MinValue) ;
 
         }
 
