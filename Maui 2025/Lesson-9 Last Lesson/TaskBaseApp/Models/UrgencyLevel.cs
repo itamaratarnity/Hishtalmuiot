@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SQLite;
 
 namespace TaskBaseApp.Models
 {
@@ -11,10 +7,10 @@ namespace TaskBaseApp.Models
 	/// </summary>
 	public class UrgencyLevel
 	{
-		/// <summary>
-		/// מזהה ייחודי של רמת הדחיפות.
-		/// </summary>
-		public int UrgencyLevelId
+
+		[PrimaryKey]
+		
+        public int UrgencyLevelId
 		{
 			get; set;
 		}

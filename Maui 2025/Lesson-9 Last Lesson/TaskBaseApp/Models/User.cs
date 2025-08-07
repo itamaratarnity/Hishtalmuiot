@@ -1,19 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SQLite;
 
 namespace TaskBaseApp.Models;
 
 /// <summary>
 /// מייצג את מודל הנתונים של משתמש באפליקציה.
 /// </summary>
+/// 
+
+[SQLite.Table("Users")]
 public class User
 {
-	/// <summary>
-	/// זיהוי משתמש
-	/// </summary>
+	[PrimaryKey]
 	public int UserId
 	{
 		get; set;
@@ -65,7 +62,8 @@ public class User
 	/// <summary>
 	/// שם מלא של המשתמש, המורכב משם פרטי ושם משפחה.
 	/// </summary>		
-	public string FullName
+	[Ignore]
+    public string FullName
 	{
 		get
 		{
