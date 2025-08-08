@@ -12,6 +12,8 @@ public class RentDto: Rent
     }
 
     #region Constructors
+    /// <summary>Initializes a new instance of the <see cref="RentDto" /> class.</summary>
+    /// <param name="rent">The rent.</param>
     public RentDto(Rent rent) : base()
     {
         if (rent == null)

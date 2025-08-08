@@ -10,29 +10,67 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
+/// <summary>
+/// 
+/// </summary>
+/// <seealso cref="FinalProject.ViewModels.Common.ViewModelBase" />
 public class CarsListViewModel : ViewModelBase
 {
     #region Fields
+    /// <summary>
+    /// The service
+    /// </summary>
     readonly ICrud<Car> service;
+    /// <summary>
+    /// The search text
+    /// </summary>
     string _searchText = string.Empty;
 
     //-- list of Car
+    /// <summary>
+    /// The cars
+    /// </summary>
     List<Car> _Cars = new List<Car>();
 
     //-- observable collections and items
+    /// <summary>
+    /// The selected task
+    /// </summary>
     ObservableCar? _selectedTask;
+    /// <summary>
+    /// All cars
+    /// </summary>
     ObservableCollection<ObservableCar> _allCars = new ObservableCollection<ObservableCar>();
+    /// <summary>
+    /// The filtered cars
+    /// </summary>
     ObservableCollection<ObservableCar> _filteredCars = new ObservableCollection<ObservableCar>();
 
     //-- public memeber for the collection view
+    /// <summary>
+    /// Gets or sets the cars.
+    /// </summary>
+    /// <value>
+    /// The cars.
+    /// </value>
     public ObservableCollection<ObservableCar> Cars { get; set; } = new ObservableCollection<ObservableCar>();
 
     //-- load task
+    /// <summary>
+    /// The load cars task
+    /// </summary>
     Task? loadCarsTask = null;
+    /// <summary>
+    /// The selected car
+    /// </summary>
     ObservableCar? _selectedCar;
     #endregion
 
     #region Constructors
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CarsListViewModel"/> class.
+    /// </summary>
+    /// <param name="service">The service.</param>
     public CarsListViewModel(ICrud<Car> service) :
         base(Messages.CarsListTitle)
     {
@@ -55,14 +93,56 @@ public class CarsListViewModel : ViewModelBase
 
     #region Properties
     //-- Font Icons
+    /// <summary>
+    /// Gets the font search.
+    /// </summary>
+    /// <value>
+    /// The font search.
+    /// </value>
     public string FONT_SEARCH => FontHelper.Search;
+    /// <summary>
+    /// Gets the icon delete.
+    /// </summary>
+    /// <value>
+    /// The icon delete.
+    /// </value>
     public string ICON_DELETE => FontHelper.Delete;
+    /// <summary>
+    /// Gets the icon edit.
+    /// </summary>
+    /// <value>
+    /// The icon edit.
+    /// </value>
     public string ICON_EDIT => FontHelper.Edit;
+    /// <summary>
+    /// Gets the icon clear.
+    /// </summary>
+    /// <value>
+    /// The icon clear.
+    /// </value>
     public string ICON_CLEAR => FontHelper.Clear_all;
+    /// <summary>
+    /// Gets the icon load.
+    /// </summary>
+    /// <value>
+    /// The icon load.
+    /// </value>
     public string ICON_LOAD => FontHelper.Front_loader;
+    /// <summary>
+    /// Gets the icon refresh.
+    /// </summary>
+    /// <value>
+    /// The icon refresh.
+    /// </value>
     public string ICON_REFRESH => FontHelper.Refresh;
 
     //-- Filter and selected Car
+    /// <summary>
+    /// Gets or sets the search text.
+    /// </summary>
+    /// <value>
+    /// The search text.
+    /// </value>
     public string SearchText
     {
         get => _searchText;
@@ -75,6 +155,12 @@ public class CarsListViewModel : ViewModelBase
             }
         }
     }
+    /// <summary>
+    /// Gets or sets the selected car.
+    /// </summary>
+    /// <value>
+    /// The selected car.
+    /// </value>
     public ObservableCar? SelectedCar
     {
         get => _selectedCar;
@@ -90,10 +176,40 @@ public class CarsListViewModel : ViewModelBase
     #endregion
 
     #region Commands
+    /// <summary>
+    /// Gets the load cars command.
+    /// </summary>
+    /// <value>
+    /// The load cars command.
+    /// </value>
     public ICommand LoadCarsCommand { get; }
+    /// <summary>
+    /// Gets the delete car command.
+    /// </summary>
+    /// <value>
+    /// The delete car command.
+    /// </value>
     public ICommand DeleteCarCommand { get; }
+    /// <summary>
+    /// Gets the show car details command.
+    /// </summary>
+    /// <value>
+    /// The show car details command.
+    /// </value>
     public ICommand ShowCarDetailsCommand { get; }
+    /// <summary>
+    /// Gets the clear filter command.
+    /// </summary>
+    /// <value>
+    /// The clear filter command.
+    /// </value>
     public ICommand ClearFilterCommand { get; }
+    /// <summary>
+    /// Gets the filter cars command.
+    /// </summary>
+    /// <value>
+    /// The filter cars command.
+    /// </value>
     public ICommand FilterCarsCommand { get; }
 
     #endregion
@@ -136,6 +252,9 @@ public class CarsListViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Called when [clear command].
+    /// </summary>
     private async Task OnClearCommand()
     {
         IsBusy = true;
@@ -149,6 +268,9 @@ public class CarsListViewModel : ViewModelBase
         });
         IsBusy = false;
     }
+    /// <summary>
+    /// Called when [filter car command].
+    /// </summary>
     private async Task OnFilterCarCommand()
     {
         IsBusy = true;
@@ -176,12 +298,19 @@ public class CarsListViewModel : ViewModelBase
         }
         IsBusy = false;
     }
+    /// <summary>
+    /// Called when [delete car command].
+    /// </summary>
+    /// <param name="Car">The car.</param>
     private async Task OnDeleteCarCommand(ObservableCar Car)
     {
         if (Car == null) return;
         await this.service.Remove(Car.ToCar());
         Cars.Remove(Car);
     }
+    /// <summary>
+    /// Called when [show car details command].
+    /// </summary>
     private async Task OnShowCarDetailsCommand()
     {
         if (SelectedCar == null)

@@ -1,4 +1,7 @@
-﻿namespace FinalProject.ViewModels.Login;
+﻿/// <summary>
+/// 
+/// </summary>
+namespace FinalProject.ViewModels.Login;
 
 using FinalProject.AppShells;
 using FinalProject.Classes.Common;
@@ -10,17 +13,42 @@ using FinalProject.ViewModels.Common;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows.Input;
 
+/// <summary>
+/// 
+/// </summary>
+/// <seealso cref="FinalProject.ViewModels.Common.ViewModelBase" />
 public class LoginViewModel : ViewModelBase
 {
     #region Fields
+    /// <summary>
+    /// The service
+    /// </summary>
     LoginService service;
+    /// <summary>
+    /// The provider
+    /// </summary>
     IServiceProvider provider;
+    /// <summary>
+    /// The user name
+    /// </summary>
     private string? _userName;
+    /// <summary>
+    /// The password
+    /// </summary>
     private string? _password;
+    /// <summary>
+    /// The task
+    /// </summary>
     private Task _task;
     #endregion
 
     #region Properties
+    /// <summary>
+    /// Gets or sets the name of the user.
+    /// </summary>
+    /// <value>
+    /// The name of the user.
+    /// </value>
     public string? UserName
     {
         get => _userName;
@@ -34,6 +62,12 @@ public class LoginViewModel : ViewModelBase
             }
         }
     }
+    /// <summary>
+    /// Gets or sets the password.
+    /// </summary>
+    /// <value>
+    /// The password.
+    /// </value>
     public string? Password
     {
         get => _password;
@@ -50,6 +84,12 @@ public class LoginViewModel : ViewModelBase
     #endregion
 
     #region Commands
+    /// <summary>
+    /// Gets the login command.
+    /// </summary>
+    /// <value>
+    /// The login command.
+    /// </value>
     public ICommand LoginCommand
     {
         get;
@@ -58,6 +98,10 @@ public class LoginViewModel : ViewModelBase
     #endregion
 
     #region Constructors
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LoginViewModel"/> class.
+    /// </summary>
+    /// <param name="serviceProvider">The service provider.</param>
     public LoginViewModel(IServiceProvider serviceProvider) :
         base(Messages.LoginTitle)
     {
@@ -69,14 +113,26 @@ public class LoginViewModel : ViewModelBase
     #endregion
 
     #region Methods
+    /// <summary>
+    /// Loads the data from storage.
+    /// </summary>
     public async Task LoadDataFromStorage()
     {
         UserName = await SecureStorage.Default.GetAsync("userName");
     }
+    /// <summary>
+    /// Determines whether this instance can login.
+    /// </summary>
+    /// <returns>
+    ///   <c>true</c> if this instance can login; otherwise, <c>false</c>.
+    /// </returns>
     public bool CanLogin()
     {
         return !string.IsNullOrEmpty(UserName) && !string.IsNullOrEmpty(Password);
     }
+    /// <summary>
+    /// Logins this instance.
+    /// </summary>
     private async Task Login()
     {
         try

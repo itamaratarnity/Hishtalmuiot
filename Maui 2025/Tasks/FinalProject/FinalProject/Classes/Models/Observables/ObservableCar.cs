@@ -4,6 +4,9 @@ using System.Threading.Tasks;
 
 namespace FinalProject.Classes.Models.Obsevables
 {
+    /// <summary>
+    ///   <br />
+    /// </summary>
     public class ObservableCar : INotifyPropertyChanged
     {
         #region Fields

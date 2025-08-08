@@ -3,6 +3,9 @@ using Task2.Helpers;
 
 namespace FinalProject;
 
+/// <summary>
+///   <br />
+/// </summary>
 public static class MauiProgram
 {
     /**
@@ -11,6 +14,10 @@ public static class MauiProgram
      * It uses Exension builder for services, view modal
      * @returns A configured MauiApp instance.
      */
+    /// <summary>
+    /// Creates the maui application.
+    /// </summary>
+    /// <returns></returns>
     public static MauiApp CreateMauiApp()
 	{
         var builder = MauiApp.CreateBuilder();

@@ -11,6 +11,9 @@ namespace FinalProject.Classes.Models.Obsevables
         #endregion
 
         #region Constructors
+        /// <summary>Initializes a new instance of the <see cref="ObservableRent" /> class.</summary>
+        /// <param name="rent">The rent.</param>
+        /// <exception cref="System.ArgumentNullException">rent - Rent cannot be null</exception>
         public ObservableRent(Rent rent)
         {
             this.rent = rent ?? throw new ArgumentNullException(nameof(rent), "Rent cannot be null");

@@ -4,6 +4,8 @@ namespace FinalProject.Classes.Models;
 public class User
 {
     #region Properties
+    /// <summary>Gets or sets the user identifier.</summary>
+    /// <value>The user identifier.</value>
     public string UserId { get; set; } = string.Empty;
     public string FullName { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;

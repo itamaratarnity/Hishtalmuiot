@@ -4,8 +4,16 @@ using FinalProject.Views.User;
 
 namespace FinalProject.AppShells;
 
+/// <summary>
+/// 
+/// </summary>
+/// <seealso cref="Microsoft.Maui.Controls.Shell" />
 public partial class AppShellAdmin : Shell
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AppShellAdmin"/> class.
+    /// </summary>
+    /// <param name="vm">The vm.</param>
     public AppShellAdmin(AppShellViewModel vm)
     {
         InitializeComponent();

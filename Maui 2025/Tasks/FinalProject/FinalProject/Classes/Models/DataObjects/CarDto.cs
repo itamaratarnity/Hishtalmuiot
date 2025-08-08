@@ -2,9 +2,19 @@
 
 namespace FinalProject.Classes.Models;
 
+/// <summary>
+///   <br />
+/// </summary>
+/// <seealso cref="FinalProject.Classes.Models.Car" />
 [Table("Cars")]
 public class CarDto: Car 
 {
+    /// <summary>
+    /// Gets or sets the identifier.
+    /// </summary>
+    /// <value>
+    /// The identifier.
+    /// </value>
     [PrimaryKey, AutoIncrement]
     public int Id
     {
@@ -12,6 +22,10 @@ public class CarDto: Car
     }
 
     #region Constructors
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CarDto"/> class.
+    /// </summary>
+    /// <param name="car">The car.</param>
     public CarDto(Car car): base() {
         if (car == null)
             return;
@@ -24,6 +38,9 @@ public class CarDto: Car
         this.Price = car.Price;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CarDto"/> class.
+    /// </summary>
     public CarDto()
     {
     }

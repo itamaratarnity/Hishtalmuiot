@@ -6,15 +6,29 @@ using System.Runtime.InteropServices.ObjectiveC;
 
 namespace FinalProject.Classes.Services.Rents
 {
+    /// <summary>
+    ///   <br />
+    /// </summary>
+    /// <seealso cref="FinalProject.Classes.Services.Common.ICrud&lt;FinalProject.Classes.Models.Rent&gt;" />
     public class RentsDataService : ICrud<Rent>
     {
         #region Fields
+        /// <summary>
+        /// The rents
+        /// </summary>
         protected List<Rent> Rents;
+        /// <summary>
+        /// The service
+        /// </summary>
         IDataService service;
         #endregion
         #region Properties
         #endregion
         #region Constructors
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RentsDataService"/> class.
+        /// </summary>
+        /// <param name="service">The service.</param>
         public RentsDataService(IDataService service)
         {
             Rents = [];
@@ -23,6 +37,11 @@ namespace FinalProject.Classes.Services.Rents
         #endregion
         #region Methods
 
+        /// <summary>
+        /// Adds the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Add(Rent obj)
         {
             await Task.Delay(1000);
@@ -32,6 +51,10 @@ namespace FinalProject.Classes.Services.Rents
             return true;
         }
 
+        /// <summary>
+        /// Alls this instance.
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<Rent>> All()
         {
             try
@@ -47,6 +70,11 @@ namespace FinalProject.Classes.Services.Rents
             }
         }
 
+        /// <summary>
+        /// Filters the specified filter.
+        /// </summary>
+        /// <param name="filter">The filter.</param>
+        /// <returns></returns>
         public async Task<List<Rent>> Filter(Predicate<Rent> filter)
         {
             try
@@ -64,6 +92,11 @@ namespace FinalProject.Classes.Services.Rents
             }
         }
 
+        /// <summary>
+        /// Gets the specified rent identifier.
+        /// </summary>
+        /// <param name="RentId">The rent identifier.</param>
+        /// <returns></returns>
         public async Task<Rent> Get(object RentId)
         {
             try
@@ -83,6 +116,10 @@ namespace FinalProject.Classes.Services.Rents
             }
         }
 
+        /// <summary>
+        /// Initializes this instance.
+        /// </summary>
+        /// <returns></returns>
         public async Task<bool> Init()
         {
             try
@@ -99,6 +136,11 @@ namespace FinalProject.Classes.Services.Rents
             }
         }
 
+        /// <summary>
+        /// Removes the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Remove(Rent obj)
         {
             try
@@ -114,6 +156,11 @@ namespace FinalProject.Classes.Services.Rents
             }
         }
 
+        /// <summary>
+        /// Updates the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Update(Rent obj)
         {
             

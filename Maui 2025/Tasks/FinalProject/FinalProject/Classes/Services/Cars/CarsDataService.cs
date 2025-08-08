@@ -5,15 +5,29 @@ using System.Diagnostics;
 
 namespace FinalProject.Classes.Services.Cars
 {
+    /// <summary>
+    ///   <br />
+    /// </summary>
+    /// <seealso cref="FinalProject.Classes.Services.Common.ICrud&lt;FinalProject.Classes.Models.Car&gt;" />
     public class CarsDataService : ICrud<Car>
     {
         #region Fields
+        /// <summary>
+        /// The cars
+        /// </summary>
         protected List<Car> Cars;
+        /// <summary>
+        /// The service
+        /// </summary>
         IDataService service;
         #endregion
         #region Properties
         #endregion
         #region Constructors
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CarsDataService"/> class.
+        /// </summary>
+        /// <param name="service">The service.</param>
         public CarsDataService(IDataService service)
         {
             Cars = [];
@@ -22,6 +36,11 @@ namespace FinalProject.Classes.Services.Cars
         #endregion
         #region Methods
 
+        /// <summary>
+        /// Adds the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Add(Car obj)
         {
             await Task.Delay(1000);
@@ -31,6 +50,10 @@ namespace FinalProject.Classes.Services.Cars
             return true;
         }
 
+        /// <summary>
+        /// Alls this instance.
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<Car>> All()
         {
             try
@@ -46,6 +69,11 @@ namespace FinalProject.Classes.Services.Cars
             }
         }
 
+        /// <summary>
+        /// Filters the specified filter.
+        /// </summary>
+        /// <param name="filter">The filter.</param>
+        /// <returns></returns>
         public async Task<List<Car>> Filter(Predicate<Car> filter)
         {
             try
@@ -63,6 +91,11 @@ namespace FinalProject.Classes.Services.Cars
             }
         }
 
+        /// <summary>
+        /// Gets the specified car identifier.
+        /// </summary>
+        /// <param name="CarId">The car identifier.</param>
+        /// <returns></returns>
         public async Task<Car> Get(object CarId)
         {
             try
@@ -82,6 +115,10 @@ namespace FinalProject.Classes.Services.Cars
             }
         }
 
+        /// <summary>
+        /// Initializes this instance.
+        /// </summary>
+        /// <returns></returns>
         public async Task<bool> Init()
         {
             try
@@ -98,6 +135,11 @@ namespace FinalProject.Classes.Services.Cars
             }
         }
 
+        /// <summary>
+        /// Removes the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Remove(Car obj)
         {
             try
@@ -113,6 +155,11 @@ namespace FinalProject.Classes.Services.Cars
             }
         }
 
+        /// <summary>
+        /// Updates the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Update(Car obj)
         {
             

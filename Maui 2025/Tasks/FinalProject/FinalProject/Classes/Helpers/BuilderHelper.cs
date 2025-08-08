@@ -42,6 +42,11 @@ public static class BuilderHelperExtensions
 
         return builder;
     }
+    /// <summary>Adds the view models.</summary>
+    /// <param name="builder">The builder.</param>
+    /// <returns>
+    ///   <br />
+    /// </returns>
     public static MauiAppBuilder AddViewModels(this MauiAppBuilder builder)
     {
         //-- user view models

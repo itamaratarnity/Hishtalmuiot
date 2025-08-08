@@ -13,6 +13,8 @@ public class Car
     public Car()
     {
     }
+    /// <summary>Initializes a new instance of the <see cref="Car" /> class.</summary>
+    /// <param name="car">The car.</param>
     public Car(CarDto car)
     {
         if (car == null)

@@ -5,15 +5,29 @@ using System.Diagnostics;
 
 namespace FinalProject.Classes.Services.Users
 {
+    /// <summary>
+    ///   <br />
+    /// </summary>
+    /// <seealso cref="FinalProject.Classes.Services.Common.ICrud&lt;FinalProject.Classes.Models.User&gt;" />
     public class UserDataService : ICrud<User>
     {
         #region Fields
+        /// <summary>
+        /// The users
+        /// </summary>
         protected List<User> users;
+        /// <summary>
+        /// The service
+        /// </summary>
         IDataService service;
         #endregion
         #region Properties
         #endregion
         #region Constructors
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserDataService"/> class.
+        /// </summary>
+        /// <param name="service">The service.</param>
         public UserDataService(IDataService service)
         {
             users = [];
@@ -22,6 +36,11 @@ namespace FinalProject.Classes.Services.Users
         #endregion
         #region Methods
 
+        /// <summary>
+        /// Adds the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Add(User obj)
         {
             await Task.Delay(1000);
@@ -31,6 +50,10 @@ namespace FinalProject.Classes.Services.Users
             return true;
         }
 
+        /// <summary>
+        /// Alls this instance.
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<User>> All()
         {
             try
@@ -46,6 +69,11 @@ namespace FinalProject.Classes.Services.Users
             }
         }
 
+        /// <summary>
+        /// Filters the specified filter.
+        /// </summary>
+        /// <param name="filter">The filter.</param>
+        /// <returns></returns>
         public async Task<List<User>> Filter(Predicate<User> filter)
         {
             try
@@ -63,6 +91,11 @@ namespace FinalProject.Classes.Services.Users
             }
         }
 
+        /// <summary>
+        /// Gets the specified user identifier.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <returns></returns>
         public async Task<User> Get(object userId)
         {
             try
@@ -82,6 +115,10 @@ namespace FinalProject.Classes.Services.Users
             }
         }
 
+        /// <summary>
+        /// Initializes this instance.
+        /// </summary>
+        /// <returns></returns>
         public async Task<bool> Init()
         {
             try
@@ -98,6 +135,11 @@ namespace FinalProject.Classes.Services.Users
             }
         }
 
+        /// <summary>
+        /// Removes the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Remove(User obj)
         {
             try
@@ -114,6 +156,11 @@ namespace FinalProject.Classes.Services.Users
             }
         }
 
+        /// <summary>
+        /// Updates the specified object.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns></returns>
         public async Task<bool> Update(User obj)
         {
             

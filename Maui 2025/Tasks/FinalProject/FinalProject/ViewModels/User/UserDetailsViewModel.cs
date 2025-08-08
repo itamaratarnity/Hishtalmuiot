@@ -5,14 +5,31 @@ using FinalProject.ViewModels.Common;
 using System.Windows.Input;
 
 namespace FinalProject.ViewModels.User;
+/// <summary>
+///   <br />
+/// </summary>
+/// <seealso cref="FinalProject.ViewModels.Common.ViewModelBase" />
+/// <seealso cref="Microsoft.Maui.Controls.IQueryAttributable" />
 public class UserDetailsViewModel: ViewModelBase, IQueryAttributable
 {
     #region Fields
+    /// <summary>
+    /// The service
+    /// </summary>
     ICrud<Classes.Models.User> service;
+    /// <summary>
+    /// The user
+    /// </summary>
     private ObservableUser _user = new ObservableUser(new Classes.Models.User());
     #endregion
 
     #region Properties
+    /// <summary>
+    /// Gets the user.
+    /// </summary>
+    /// <value>
+    /// The user.
+    /// </value>
     public ObservableUser User
     {
         get => _user!;
@@ -25,17 +42,33 @@ public class UserDetailsViewModel: ViewModelBase, IQueryAttributable
     #endregion
 
     #region Commands
+    /// <summary>
+    /// Gets the select photo command.
+    /// </summary>
+    /// <value>
+    /// The select photo command.
+    /// </value>
     public ICommand SelectPhotoCommand
     {
         get;
     }
 
+    /// <summary>
+    /// Gets the save user command.
+    /// </summary>
+    /// <value>
+    /// The save user command.
+    /// </value>
     public ICommand SaveUserCommand
     {
         get;
     }
     #endregion
     #region Constructors
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.
+    /// </summary>
+    /// <param name="service">The service.</param>
     public UserDetailsViewModel(ICrud<Classes.Models.User> service) : 
         base(Messages.UserDetailsMessage)
     {
@@ -46,6 +79,9 @@ public class UserDetailsViewModel: ViewModelBase, IQueryAttributable
     #endregion
 
     #region Methods
+    /// <summary>
+    /// Called when [select photo command].
+    /// </summary>
     private async Task OnSelectPhotoCommand()
     {
         try
@@ -101,7 +137,10 @@ public class UserDetailsViewModel: ViewModelBase, IQueryAttributable
 
         }
     }
-    
+
+    /// <summary>
+    /// Called when [save user command].
+    /// </summary>
     private async Task OnSaveUserCommand()
     {
         if (User == null)
@@ -129,6 +168,10 @@ public class UserDetailsViewModel: ViewModelBase, IQueryAttributable
         }
     }
 
+    /// <summary>
+    /// Applies the query attributes.
+    /// </summary>
+    /// <param name="query">The query.</param>
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         FinalProject.Classes.Models.User user  = (FinalProject.Classes.Models.User)query["user"];

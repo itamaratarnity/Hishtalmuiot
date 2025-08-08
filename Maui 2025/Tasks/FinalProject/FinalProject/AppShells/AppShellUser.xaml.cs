@@ -3,8 +3,16 @@ using FinalProject.Views.User;
 
 namespace FinalProject.AppShells;
 
+/// <summary>
+/// 
+/// </summary>
+/// <seealso cref="Microsoft.Maui.Controls.Shell" />
 public partial class AppShellUser : Shell
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AppShellUser"/> class.
+    /// </summary>
+    /// <param name="vm">The vm.</param>
     public AppShellUser(AppShellViewModel vm)
     {
         InitializeComponent();

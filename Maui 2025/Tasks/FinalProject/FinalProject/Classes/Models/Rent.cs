@@ -12,6 +12,7 @@ public class Rent
 
     #region Constructors
 
+    /// <summary>Initializes a new instance of the <see cref="Rent" /> class.</summary>
     public Rent() { }
     public Rent(RentDto rentDto)
     {

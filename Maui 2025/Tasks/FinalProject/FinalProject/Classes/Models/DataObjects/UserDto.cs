@@ -2,6 +2,9 @@
 
 namespace FinalProject.Classes.Models.DataObjects;
 
+/// <summary>
+///   <br />
+/// </summary>
 [Table("Users")]
 public class UserDto: User
 {

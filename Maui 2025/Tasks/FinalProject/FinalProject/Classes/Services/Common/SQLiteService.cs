@@ -4,9 +4,16 @@ using SQLite;
 
 namespace FinalProject.Classes.Services.Common;
 
+/// <summary>
+/// 
+/// </summary>
+/// <seealso cref="FinalProject.Classes.Services.Common.IDataService" />
 public class SQLiteService : IDataService
 {
     #region DB Constants
+    /// <summary>
+    /// The database filename
+    /// </summary>
     const string DatabaseFilename = "RentACar.db3";
     /// <summary>
     /// דגלים לפתיחת מסד הנתונים.
@@ -18,9 +25,11 @@ public class SQLiteService : IDataService
 
     #region DB Properties
     /// <summary>
-
     /// הנתיב לקובץ מסד הנתונים.
     /// </summary>
+    /// <value>
+    /// The database path.
+    /// </value>
     string DatabasePath =>
         Path.Combine(FileSystem.AppDataDirectory, DatabaseFilename);
 
@@ -31,10 +40,17 @@ public class SQLiteService : IDataService
     #endregion
 
     #region Constructor and INIT
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SQLiteService" /> class.
+    /// </summary>
     public SQLiteService()
     {
     }
 
+    /// <summary>
+    /// Initializes this instance.
+    /// </summary>
+    /// <returns></returns>
     public async Task<bool> Init()
     {
         if (database is not null)
@@ -56,6 +72,9 @@ public class SQLiteService : IDataService
         }
     }
 
+    /// <summary>
+    /// Loads the sample data asynchronous.
+    /// </summary>
     public async Task LoadSampleDataAsync()
     {
         try
@@ -134,6 +153,10 @@ public class SQLiteService : IDataService
         }
     }
 
+    /// <summary>
+    /// Gets the connection.
+    /// </summary>
+    /// <returns></returns>
     public SQLiteAsyncConnection? GetConnection()
     {
         return database;

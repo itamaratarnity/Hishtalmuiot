@@ -1,4 +1,7 @@
-﻿namespace FinalProject.ViewModels.User;
+﻿/// <summary>
+/// 
+/// </summary>
+namespace FinalProject.ViewModels.User;
 
 using FinalProject.Classes.Common;
 using FinalProject.Classes.Helpers;
@@ -10,29 +13,67 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
+/// <summary>
+/// 
+/// </summary>
+/// <seealso cref="FinalProject.ViewModels.Common.ViewModelBase" />
 public class UsersListViewModel : ViewModelBase
 {
     #region Fields
+    /// <summary>
+    /// The service
+    /// </summary>
     readonly ICrud<User> service;
+    /// <summary>
+    /// The search text
+    /// </summary>
     string _searchText = string.Empty;
 
     //-- list of user
+    /// <summary>
+    /// The users
+    /// </summary>
     List<User> _users = new List<User>();
 
     //-- observable collections and items
+    /// <summary>
+    /// The selected task
+    /// </summary>
     ObservableUser? _selectedTask;
+    /// <summary>
+    /// All users
+    /// </summary>
     ObservableCollection<ObservableUser> _allUsers = new ObservableCollection<ObservableUser>();
+    /// <summary>
+    /// The filtered users
+    /// </summary>
     ObservableCollection<ObservableUser> _filteredUsers = new ObservableCollection<ObservableUser>();
 
     //-- public memeber for the collection view
+    /// <summary>
+    /// Gets or sets the users.
+    /// </summary>
+    /// <value>
+    /// The users.
+    /// </value>
     public ObservableCollection<ObservableUser> Users { get; set; } = new ObservableCollection<ObservableUser>();
 
     //-- load task
+    /// <summary>
+    /// The load users task
+    /// </summary>
     Task? loadUsersTask = null;
+    /// <summary>
+    /// The selected user
+    /// </summary>
     ObservableUser? _selectedUser;
     #endregion
 
     #region Constructors
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UsersListViewModel"/> class.
+    /// </summary>
+    /// <param name="service">The service.</param>
     public UsersListViewModel(ICrud<User> service) :
         base(Messages.UserListTitle)
     {
@@ -55,14 +96,56 @@ public class UsersListViewModel : ViewModelBase
 
     #region Properties
     //-- Font Icons
+    /// <summary>
+    /// Gets the font search.
+    /// </summary>
+    /// <value>
+    /// The font search.
+    /// </value>
     public string FONT_SEARCH => FontHelper.Search;
+    /// <summary>
+    /// Gets the icon delete.
+    /// </summary>
+    /// <value>
+    /// The icon delete.
+    /// </value>
     public string ICON_DELETE => FontHelper.Delete;
+    /// <summary>
+    /// Gets the icon edit.
+    /// </summary>
+    /// <value>
+    /// The icon edit.
+    /// </value>
     public string ICON_EDIT => FontHelper.Edit;
+    /// <summary>
+    /// Gets the icon clear.
+    /// </summary>
+    /// <value>
+    /// The icon clear.
+    /// </value>
     public string ICON_CLEAR => FontHelper.Clear_all;
+    /// <summary>
+    /// Gets the icon load.
+    /// </summary>
+    /// <value>
+    /// The icon load.
+    /// </value>
     public string ICON_LOAD => FontHelper.Front_loader;
+    /// <summary>
+    /// Gets the icon refresh.
+    /// </summary>
+    /// <value>
+    /// The icon refresh.
+    /// </value>
     public string ICON_REFRESH => FontHelper.Refresh;
 
     //-- Filter and selected user
+    /// <summary>
+    /// Gets or sets the search text.
+    /// </summary>
+    /// <value>
+    /// The search text.
+    /// </value>
     public string SearchText
     {
         get => _searchText;
@@ -75,6 +158,12 @@ public class UsersListViewModel : ViewModelBase
             }
         }
     }
+    /// <summary>
+    /// Gets or sets the selected user.
+    /// </summary>
+    /// <value>
+    /// The selected user.
+    /// </value>
     public ObservableUser? SelectedUser
     {
         get => _selectedUser;
@@ -90,11 +179,47 @@ public class UsersListViewModel : ViewModelBase
     #endregion
 
     #region Commands
+    /// <summary>
+    /// Gets the load users command.
+    /// </summary>
+    /// <value>
+    /// The load users command.
+    /// </value>
     public ICommand LoadUsersCommand { get; }
+    /// <summary>
+    /// Gets the delete user command.
+    /// </summary>
+    /// <value>
+    /// The delete user command.
+    /// </value>
     public ICommand DeleteUserCommand { get; }
+    /// <summary>
+    /// Gets the add user command.
+    /// </summary>
+    /// <value>
+    /// The add user command.
+    /// </value>
     public ICommand AddUserCommand { get; }
+    /// <summary>
+    /// Gets the show user details command.
+    /// </summary>
+    /// <value>
+    /// The show user details command.
+    /// </value>
     public ICommand ShowUserDetailsCommand { get; }
+    /// <summary>
+    /// Gets the clear filter command.
+    /// </summary>
+    /// <value>
+    /// The clear filter command.
+    /// </value>
     public ICommand ClearFilterCommand { get; }
+    /// <summary>
+    /// Gets the filter users command.
+    /// </summary>
+    /// <value>
+    /// The filter users command.
+    /// </value>
     public ICommand FilterUsersCommand { get; }
 
     #endregion
@@ -137,6 +262,9 @@ public class UsersListViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Called when [clear command].
+    /// </summary>
     private async Task OnClearCommand()
     {
         IsBusy = true;
@@ -150,6 +278,9 @@ public class UsersListViewModel : ViewModelBase
         });
         IsBusy = false;
     }
+    /// <summary>
+    /// Called when [filter user command].
+    /// </summary>
     private async Task OnFilterUserCommand()
     {
         IsBusy = true;
@@ -177,12 +308,19 @@ public class UsersListViewModel : ViewModelBase
         }
         IsBusy = false;
     }
+    /// <summary>
+    /// Called when [delete user command].
+    /// </summary>
+    /// <param name="user">The user.</param>
     private async Task OnDeleteUserCommand(ObservableUser user)
     {
         if (user == null) return;
         await this.service.Remove(user.ToUser());
         Users.Remove(user);
     }
+    /// <summary>
+    /// Called when [show user details command].
+    /// </summary>
     private async Task OnShowUserDetailsCommand()
     {
         if (SelectedUser == null)
@@ -192,6 +330,9 @@ public class UsersListViewModel : ViewModelBase
         param.Add("user", SelectedUser!.ToUser());
         await Shell.Current.GoToAsync("//UsersList/UserDetails", param);
     }
+    /// <summary>
+    /// Called when [add user command].
+    /// </summary>
     private async Task OnAddUserCommand()
     {
         await Shell.Current.GoToAsync("UsersList/AddUser");
