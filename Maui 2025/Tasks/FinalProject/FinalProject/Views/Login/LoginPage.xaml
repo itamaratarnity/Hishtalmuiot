@@ -7,7 +7,6 @@
     xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.Login"
     x:DataType="viewmodels:LoginViewModel"
     Title="{Binding Title}"
-    FlowDirection="RightToLeft"
     IsBusy="{Binding IsBusy}">
     <VerticalStackLayout
         Padding="30"

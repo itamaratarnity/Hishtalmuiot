@@ -6,7 +6,8 @@
     xmlns:viewsuser="clr-namespace:FinalProject.Views.User"
     xmlns:viewscar="clr-namespace:FinalProject.Views.Car"
     xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.AppShell"
-    x:DataType="viewmodels:AppShellViewModel">
+    x:DataType="viewmodels:AppShellViewModel"
+    FlowDirection="RightToLeft">
     <Shell.TitleView>
         <Button
             Margin="5"
@@ -17,25 +18,25 @@
             WidthRequest="80" />
     </Shell.TitleView>
 
-    <Tab Title="משתמשים" Icon="home.png">
+    <Tab Title="רכבים" Icon="home.png">
         <ShellContent
-            Title="רשימת משתמשים"
+       Title="רשימת רכבים להשכרה"
+       ContentTemplate="{DataTemplate viewscar:CarsList}"
+       Icon="view.png"
+       Route="CarsList" />
+    </Tab>
+    
+    <Tab Title="שוכרים" Icon="home.png">
+        <ShellContent
+            Title="רשימת שוכרים"
             ContentTemplate="{DataTemplate viewsuser:UsersList}"
             Icon="view.png"
             Route="UsersList" />
         <ShellContent
-            Title="הוסף משתמש"
+            Title="הוסף שוכר"
             ContentTemplate="{DataTemplate viewsuser:AddUser}"
             Icon="add.png"
             Route="AddUser" />
     </Tab>
-
-    <Tab Title="רכבים" Icon="home.png">
-        <ShellContent
-         Title="רשימת רכבים להשכרה"
-         ContentTemplate="{DataTemplate viewscar:CarsList}"
-         Icon="view.png"
-         Route="CarsList" />
-    </Tab>
-</Shell>
+ </Shell>
 

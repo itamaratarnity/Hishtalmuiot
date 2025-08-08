@@ -171,7 +171,11 @@ namespace FinalProject.Classes.Services.Rents
                 return false;
             }
 
-            await this.service.GetConnection().DeleteAsync(RentDto);
+            RentDto.ReturnDate = obj.RentDate;
+            RentDto.CarId = obj.CarId;
+            RentDto.UserId = obj.UserId;
+
+            await this.service.GetConnection().UpdateAsync(RentDto);
             Rents.Remove(obj);
             return true;
 

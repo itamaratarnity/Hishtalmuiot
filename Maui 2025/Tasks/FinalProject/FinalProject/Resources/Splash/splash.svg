@@ -23,4 +23,9 @@
 
 	<!-- Sparkle in magnifier -->
 	<circle cx="380" cy="260" r="12" fill="#1e88e5"/>
+
+	<!-- Text "Rent A Car" -->
+	<text x="256" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="50" fill="#ffeb3b" font-weight="bold">
+		Rent A Car
+	</text>
 </svg>

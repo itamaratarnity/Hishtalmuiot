@@ -14,14 +14,7 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <!--  רקע הדף, מועתק מהדפים האחרים לשמירה על אחידות  -->
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0.0" Color="LightCyan" />
-            <GradientStop Offset="0.5" Color="#3a7bd5" />
-            <GradientStop Offset="1.0" Color="Purple" />
-        </LinearGradientBrush>
-    </ContentPage.Background>
+    
     <ScrollView>
         <VerticalStackLayout Padding="25" Spacing="18">
             <Border

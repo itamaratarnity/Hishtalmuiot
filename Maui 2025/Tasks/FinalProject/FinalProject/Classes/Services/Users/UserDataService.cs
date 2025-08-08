@@ -45,7 +45,12 @@ namespace FinalProject.Classes.Services.Users
         {
             await Task.Delay(1000);
             UserDto userDto = new UserDto(obj);
-            await this.service.GetConnection().InsertAsync(obj);
+            int rows = await this.service.GetConnection().InsertAsync(userDto);
+            if (rows == 0)
+            {
+                return false;
+            }
+
             users.Add(obj);
             return true;
         }
@@ -171,7 +176,9 @@ namespace FinalProject.Classes.Services.Users
                 return false;
             }
 
-            await this.service.GetConnection().DeleteAsync(userDto);
+            userDto.FullName = obj.FullName;
+            userDto.ImageBase64 = obj.ImageBase64;
+            await this.service.GetConnection().UpdateAsync(userDto);
             users.Remove(obj);
             return true;
 
