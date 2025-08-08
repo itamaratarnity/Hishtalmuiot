@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+	<!-- Background -->
+	<rect width="512" height="512" rx="100" fill="none"/>
+
+	<!-- Car body -->
+	<path d="M120 300 L140 220 C150 190 180 170 220 170 H292 C332 170 362 190 372 220 L392 300 Z"
+		  fill="#e53935" stroke="#c62828" stroke-width="10" stroke-linejoin="round"/>
+
+	<!-- Car windows -->
+	<path d="M155 220 L190 185 H322 L357 220 Z" fill="#64b5f6" stroke="#1e88e5" stroke-width="5"/>
+
+	<!-- Headlights -->
+	<circle cx="145" cy="280" r="15" fill="#ffeb3b"/>
+	<circle cx="367" cy="280" r="15" fill="#ffeb3b"/>
+
+	<!-- Wheels -->
+	<circle cx="180" cy="330" r="25" fill="#263238"/>
+	<circle cx="334" cy="330" r="25" fill="#263238"/>
+
+	<!-- Magnifying glass -->
+	<circle cx="380" cy="260" r="45" fill="none" stroke="#1e88e5" stroke-width="12"/>
+	<line x1="410" y1="290" x2="440" y2="320" stroke="#1e88e5" stroke-width="12" stroke-linecap="round"/>
+
+	<!-- Sparkle in magnifier -->
+	<circle cx="380" cy="260" r="12" fill="#1e88e5"/>
+</svg>

@@ -54,13 +54,14 @@
 
 	<ItemGroup>
 	  <Folder Include="Classes\Converters\" />
-	  <Folder Include="ViewModels\Car\" />
-	  <Folder Include="Views\Car\" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <Compile Update="AppShells\AppShellUser.xaml.cs">
 	    <DependentUpon>AppShellUser.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Car\CarsList.xaml.cs">
+	    <DependentUpon>CarsList.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
@@ -78,6 +79,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Resources\Styles\FontsIcons.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Car\CarsList.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\User\AddUser.xaml">

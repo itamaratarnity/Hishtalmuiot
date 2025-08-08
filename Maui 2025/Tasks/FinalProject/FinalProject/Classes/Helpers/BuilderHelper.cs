@@ -1,11 +1,14 @@
 ﻿using FinalProject.AppShells;
 using FinalProject.Classes.Models;
+using FinalProject.Classes.Services.Cars;
 using FinalProject.Classes.Services.Common;
 using FinalProject.Classes.Services.Users;
 using FinalProject.ViewModels.AppShell;
+using FinalProject.ViewModels.Car;
 using FinalProject.ViewModels.Login;
 using FinalProject.ViewModels.User;
 using FinalProject.Views;
+using FinalProject.Views.Car;
 using FinalProject.Views.User;
 
 namespace Task2.Helpers;
@@ -23,11 +26,16 @@ public static class BuilderHelperExtensions
     }
     public static MauiAppBuilder AddPages(this MauiAppBuilder builder)
     {
+        //- views/pages of user
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<AddUser>();
         builder.Services.AddTransient<UsersList>();
         builder.Services.AddTransient<UserDetails>();
 
+        //-- views/pages of cars
+        builder.Services.AddTransient<CarsList>();
+
+        //-- view/pages of app shell
         builder.Services.AddSingleton<AppShellUser>();
         builder.Services.AddSingleton<AppShellAdmin>();
 
@@ -36,10 +44,17 @@ public static class BuilderHelperExtensions
     }
     public static MauiAppBuilder AddViewModels(this MauiAppBuilder builder)
     {
+        //-- user view models
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<UsersListViewModel>();
         builder.Services.AddTransient<AddUserViewModel>();
         builder.Services.AddTransient<UserDetailsViewModel>();
+
+        //-- cars view model
+        builder.Services.AddTransient<CarsListViewModel>();
+
+
+        //-- app shell view model
 
         builder.Services.AddSingleton<AppShellViewModel>();
 
@@ -49,6 +64,7 @@ public static class BuilderHelperExtensions
     {
         builder.Services.AddSingleton<LoginService>();
         builder.Services.AddSingleton<ICrud<User>, UserDataService>();
+        builder.Services.AddSingleton<ICrud<Car>, CarsDataService>();
         builder.Services.AddSingleton<IDataService, SQLiteService>();
         return builder;
     }

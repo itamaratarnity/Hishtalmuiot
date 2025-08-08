@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:viewsuser="clr-namespace:FinalProject.Views.User"
+    xmlns:viewscar="clr-namespace:FinalProject.Views.Car"
     xmlns:viewmodels="clr-namespace:FinalProject.ViewModels.AppShell"
     x:DataType="viewmodels:AppShellViewModel">
     <Shell.TitleView>
@@ -16,17 +17,25 @@
             WidthRequest="80" />
     </Shell.TitleView>
 
-    <Tab Title="ניהול מערכת" Icon="home.png">
-        <ShellContent
-            Title="הוסף משתמש"
-            ContentTemplate="{DataTemplate viewsuser:AddUser}"
-            Icon="add.png"
-            Route="AddUser" />
+    <Tab Title="משתמשים" Icon="home.png">
         <ShellContent
             Title="רשימת משתמשים"
             ContentTemplate="{DataTemplate viewsuser:UsersList}"
             Icon="view.png"
             Route="UsersList" />
+        <ShellContent
+            Title="הוסף משתמש"
+            ContentTemplate="{DataTemplate viewsuser:AddUser}"
+            Icon="add.png"
+            Route="AddUser" />
+    </Tab>
+
+    <Tab Title="רכבים" Icon="home.png">
+        <ShellContent
+         Title="רשימת רכבים להשכרה"
+         ContentTemplate="{DataTemplate viewscar:CarsList}"
+         Icon="view.png"
+         Route="CarsList" />
     </Tab>
 </Shell>
 

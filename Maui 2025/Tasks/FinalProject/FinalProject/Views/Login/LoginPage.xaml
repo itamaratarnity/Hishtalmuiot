@@ -13,12 +13,17 @@
         Padding="30"
         Spacing="25"
         VerticalOptions="Center">
+        <Image 
+            Source="car.png"
+            HeightRequest="150"
+            WidthRequest="150"
+            Opacity="0.7"></Image>
         <!--  כותרת  -->
         <Label
             FontAttributes="Bold"
             FontSize="32"
             HorizontalOptions="Center"
-            Text="כניסה"
+            Text="השכרת רכב/כניסה"
             TextColor="Snow" />
 
         <!--  שם משתמש  -->
