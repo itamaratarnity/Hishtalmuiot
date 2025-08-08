@@ -180,6 +180,7 @@ namespace FinalProject.Classes.Services.Users
             userDto.ImageBase64 = obj.ImageBase64;
             await this.service.GetConnection().UpdateAsync(userDto);
             users.Remove(obj);
+            users.Add(obj);
             return true;
 
         }

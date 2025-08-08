@@ -45,7 +45,7 @@ namespace FinalProject.Classes.Services.Cars
         {
             await Task.Delay(1000);
             CarDto CarDto = new CarDto(obj);
-            await this.service.GetConnection().InsertAsync(obj);
+            await this.service.GetConnection().InsertAsync(CarDto);
             Cars.Add(obj);
             return true;
         }
@@ -170,8 +170,9 @@ namespace FinalProject.Classes.Services.Cars
                 return false;
             }
 
-            await this.service.GetConnection().DeleteAsync(CarDto);
+            await this.service.GetConnection().UpdateAsync(CarDto);
             Cars.Remove(obj);
+            Cars.Add(obj);
             return true;
 
         }

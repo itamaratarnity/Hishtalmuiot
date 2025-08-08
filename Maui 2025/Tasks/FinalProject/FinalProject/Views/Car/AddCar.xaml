@@ -16,11 +16,11 @@
                              WidthRequest="350"
                              HeightRequest="500">
 
-            <Label Text="Add New Car" />
+            <Label Text="הוסף רכב חדש להשכרה" />
 
             <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
                     Padding="10" StrokeShape="RoundRectangle 8">
-                <Entry Placeholder="Model"
+                <Entry Placeholder="מודל/תיאור"
                        Text="{Binding Model}"
                        Keyboard="Email"
                        FontSize="16"
@@ -29,8 +29,18 @@
             </Border>
 
             <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
+                  Padding="10" StrokeShape="RoundRectangle 8">
+                <Entry Placeholder="שנת ייצור"
+                     Text="{Binding Year}"
+                     Keyboard="Numeric"
+                     FontSize="16"
+                     PlaceholderColor="#95A5A6"
+                     BackgroundColor="Transparent"/>
+            </Border>
+            
+            <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
                     Padding="10" StrokeShape="RoundRectangle 8">
-                <Entry Placeholder="PlateNumber"
+                <Entry Placeholder="מספר רישוי"
                        Text="{Binding PlateNumber}"
                        Keyboard="Telephone"
                        FontSize="16"
@@ -38,7 +48,17 @@
                        BackgroundColor="Transparent"/>
             </Border>
 
-            <Button Text="Add Car"
+            <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
+                   Padding="10" StrokeShape="RoundRectangle 8">
+                <Entry Placeholder="מחיר יומי"
+                      Text="{Binding Price}"
+                      Keyboard="Numeric"
+                      FontSize="16"
+                      PlaceholderColor="#95A5A6"
+                      BackgroundColor="Transparent"/>
+            </Border>
+
+            <Button Text="הוסף רכב"
                     Command="{Binding AddCarCommand}"
                     BackgroundColor="#2ECC71"
                     TextColor="White"
@@ -46,6 +66,8 @@
                     FontAttributes="Bold"
                     FontSize="18"
                     Padding="10" />
+            
+            
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

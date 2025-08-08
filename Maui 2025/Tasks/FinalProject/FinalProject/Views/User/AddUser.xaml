@@ -16,11 +16,11 @@
                              WidthRequest="350"
                              HeightRequest="500">
 
-            <Label Text="Add New User" />
+            <Label Text="הוסף שוכר חדש" />
 
             <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
                     Padding="10" StrokeShape="RoundRectangle 8">
-                <Entry Placeholder="Full Name"
+                <Entry Placeholder="שם מלא"
                        Text="{Binding Name}"
                        FontSize="16"
                        PlaceholderColor="#95A5A6"
@@ -29,7 +29,7 @@
 
             <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
                     Padding="10" StrokeShape="RoundRectangle 8">
-                <Entry Placeholder="Email"
+                <Entry Placeholder="אי מייל"
                        Text="{Binding Email}"
                        Keyboard="Email"
                        FontSize="16"
@@ -39,7 +39,7 @@
 
             <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
                     Padding="10" StrokeShape="RoundRectangle 8">
-                <Entry Placeholder="Phone"
+                <Entry Placeholder="מספר טלפון נייד"
                        Text="{Binding Phone}"
                        Keyboard="Telephone"
                        FontSize="16"
@@ -47,14 +47,9 @@
                        BackgroundColor="Transparent"/>
             </Border>
 
-            <Button Text="Add User"
+            <Button Text="הוסף שוכר"
                     Command="{Binding AddUserCommand}"
-                    BackgroundColor="#2ECC71"
-                    TextColor="White"
-                    CornerRadius="8"
-                    FontAttributes="Bold"
-                    FontSize="18"
-                    Padding="10" />
+/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

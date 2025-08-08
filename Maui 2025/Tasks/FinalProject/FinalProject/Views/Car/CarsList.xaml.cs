@@ -10,6 +10,8 @@ namespace FinalProject.Views.Car;
 /// <seealso cref="Microsoft.Maui.Controls.ContentPage" />
 public partial class CarsList : ContentPage
 {
+
+    #region Constructors
     /// <summary>
     /// Initializes a new instance of the <see cref="CarsList" /> class.
     /// </summary>
@@ -19,4 +21,20 @@ public partial class CarsList : ContentPage
         InitializeComponent();
         BindingContext = vm;
     }
+    #endregion
+
+    #region Methods    
+    /// <summary>
+    /// reload on appearing
+    /// </summary>
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        CarsListViewModel? vm = BindingContext as CarsListViewModel;
+        if (vm != null)
+        {
+            vm.LoadCarsCommand.Execute(null);
+        }
+    }
+    #endregion
 }

@@ -26,8 +26,8 @@
        Route="CarsList" />
 
         <ShellContent
-            Title="הוסף קכב להשכרה"
-            ContentTemplate="{DataTemplate viewsuser:AddUser}"
+            Title="הוסף רכב להשכרה"
+            ContentTemplate="{DataTemplate viewscar:AddCar}"
             Icon="add.png"
             Route="AddCar" />
 

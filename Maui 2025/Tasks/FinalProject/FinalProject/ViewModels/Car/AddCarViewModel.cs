@@ -60,22 +60,33 @@ public class AddCarViewModel : ViewModelBase
     #region (Async) Methods/Events (delegates)
     private async Task<bool> OnAddCar()
     {
-        if (string.IsNullOrWhiteSpace(Model) ||
-            string.IsNullOrWhiteSpace(PlateNumber) ||
-            Year <= 0)
+        try
         {
-            var mainPage = Application.Current?.Windows.FirstOrDefault()?.Page;
-            if (mainPage != null)
+            if (string.IsNullOrWhiteSpace(Model) ||
+                string.IsNullOrWhiteSpace(PlateNumber) ||
+                Year <= 0)
             {
-                await mainPage.DisplayAlert("Validation", "Please enter a", "OK");
+                var mainPage = Application.Current?.Windows.FirstOrDefault()?.Page;
+                if (mainPage != null)
+                {
+                    await mainPage.DisplayAlert("Validation", "Please enter a", "OK");
+                }
+                return false;
             }
+            Car.ImageBase64 = (new Random().Next(2) == 0) ? Constants.TOYOTA_COROLLA_URL : Constants.TESLA_MODEL_3_URL;
+
+            CarDto carDto = new CarDto(this.Car);
+
+            await service.Add(carDto);
+            await Shell.Current.GoToAsync("//CarsList"); // Go back to previous page
+            return true;
+
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
             return false;
         }
-        Car.ImageBase64 = (new Random().Next(2) == 0) ? Constants.TOYOTA_COROLLA_URL : Constants.TESLA_MODEL_3_URL;
-
-        await service.Add(this.Car);
-        await Shell.Current.GoToAsync("//CarsList"); // Go back to previous page
-        return true;
     }
 
     #endregion
