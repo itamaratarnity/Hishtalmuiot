@@ -18,7 +18,7 @@ public class CarsListViewModel : ViewModelBase
 {
     #region Fields
     /// <summary>
-    /// The service
+    /// The _rentService
     /// </summary>
     readonly ICrud<Car> service;
     /// <summary>
@@ -70,11 +70,11 @@ public class CarsListViewModel : ViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="CarsListViewModel"/> class.
     /// </summary>
-    /// <param name="service">The service.</param>
+    /// <param name="service">The _rentService.</param>
     public CarsListViewModel(ICrud<Car> service) :
         base(Messages.CarsListTitle)
     {
-        // inject service from dependency injection
+        // inject _rentService from dependency injection
         this.service = service;
 
         // initialize commands
@@ -85,7 +85,7 @@ public class CarsListViewModel : ViewModelBase
         ShowCarDetailsCommand = new Command(async () => await OnShowCarDetailsCommand());
 
 
-        //-- load Cars from service
+        //-- load Cars from _rentService
         loadCarsTask = OnLoadCarsCommand();
     }
 
@@ -217,7 +217,7 @@ public class CarsListViewModel : ViewModelBase
     #region Methods & Command Events
 
     /// <summary>
-    /// Loads Car tasks from the service.
+    /// Loads Car tasks from the _rentService.
     /// </summary>
     public async Task OnLoadCarsCommand()
     {

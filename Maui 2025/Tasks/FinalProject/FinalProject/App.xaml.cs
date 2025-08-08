@@ -17,13 +17,13 @@ namespace FinalProject
         /// <value>
         /// The current user.
         /// </value>
-        public User? CurrentUser { get; set; }
+        public User CurrentUser { get; set; } = new User();
         /// <summary>
         /// The firstpage
         /// </summary>
         Page? firstpage;
         /// <summary>
-        /// The local database service
+        /// The local database _rentService
         /// </summary>
         SQLiteService? localDBService;
         /// <summary>

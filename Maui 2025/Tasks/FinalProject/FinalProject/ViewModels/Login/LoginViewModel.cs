@@ -21,7 +21,7 @@ public class LoginViewModel : ViewModelBase
 {
     #region Fields
     /// <summary>
-    /// The service
+    /// The _rentService
     /// </summary>
     LoginService service;
     /// <summary>
@@ -101,7 +101,7 @@ public class LoginViewModel : ViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="LoginViewModel"/> class.
     /// </summary>
-    /// <param name="serviceProvider">The service provider.</param>
+    /// <param name="serviceProvider">The _rentService provider.</param>
     public LoginViewModel(IServiceProvider serviceProvider) :
         base(Messages.LoginTitle)
     {
@@ -144,6 +144,7 @@ public class LoginViewModel : ViewModelBase
                 await SecureStorage.Default.SetAsync("userName", UserName!);
 
                 App app = (App)Application.Current!;
+                
                 User? user = await service.GetUser(UserName!);
                 if (user ==null)
                 {

@@ -14,7 +14,7 @@ public class AddCarViewModel : ViewModelBase
 {
     #region Fields
     /// <summary>
-    /// The service
+    /// The _rentService
     /// </summary>
     ICrud<Car> service;
     #endregion
@@ -23,7 +23,7 @@ public class AddCarViewModel : ViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="AddCarViewModel" /> class.
     /// </summary>
-    /// <param name="service">The service.</param>
+    /// <param name="service">The _rentService.</param>
     public AddCarViewModel(ICrud<Car> service) :base(Messages.AddCarMessage)
     {
         this.service = service;

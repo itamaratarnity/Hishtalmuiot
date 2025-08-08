@@ -14,7 +14,7 @@ public class CarDetailsViewModel: ViewModelBase, IQueryAttributable
 {
     #region Fields
     /// <summary>
-    /// The service
+    /// The _rentService
     /// </summary>
     ICrud<Classes.Models.Car> service;
     /// <summary>
@@ -69,7 +69,7 @@ public class CarDetailsViewModel: ViewModelBase, IQueryAttributable
     /// <summary>
     /// Initializes a new instance of the <see cref="CarDetailsViewModel"/> class.
     /// </summary>
-    /// <param name="service">The service.</param>
+    /// <param name="service">The _rentService.</param>
     public CarDetailsViewModel(ICrud<Classes.Models.Car> service) : 
         base(Messages.CarDetailsMessage)
     {

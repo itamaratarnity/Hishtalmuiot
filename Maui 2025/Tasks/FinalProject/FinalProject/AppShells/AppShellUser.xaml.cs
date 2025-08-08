@@ -17,5 +17,10 @@ public partial class AppShellUser : Shell
     {
         InitializeComponent();
         BindingContext = vm;
+
+        //-- register routes for user
+        Routing.RegisterRoute("//MyRents", typeof(UsersList));
+        Routing.RegisterRoute("MyRents/AddRent", typeof(AddUser));
+
     }
 }

@@ -47,4 +47,8 @@ public class Messages
     public static readonly string AddCarMessage = "הוספת רכב להשכרה";
 
     public static readonly string CarDetailsMessage = "עדכון רכב להשכרה";
+
+    public static readonly string MyCarsTitle = "הרכבים שלי";
+
+    public static readonly string AddRentMessage = "הוספת השכרה חדשה";
 }

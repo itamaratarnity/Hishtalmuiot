@@ -17,7 +17,7 @@ namespace FinalProject.Classes.Services.Cars
         /// </summary>
         protected List<Car> Cars;
         /// <summary>
-        /// The service
+        /// The _rentService
         /// </summary>
         IDataService service;
         #endregion
@@ -27,7 +27,7 @@ namespace FinalProject.Classes.Services.Cars
         /// <summary>
         /// Initializes a new instance of the <see cref="CarsDataService"/> class.
         /// </summary>
-        /// <param name="service">The service.</param>
+        /// <param name="service">The _rentService.</param>
         public CarsDataService(IDataService service)
         {
             Cars = [];
@@ -129,7 +129,7 @@ namespace FinalProject.Classes.Services.Cars
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Error initializing Car service: {ex.Message}");
+                Debug.WriteLine($"Error initializing Car _rentService: {ex.Message}");
                 return false;
 
             }

@@ -71,6 +71,12 @@
 	  <Compile Update="Views\Car\CarDetails.xaml.cs">
 	    <DependentUpon>CarDetails.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Views\Rent\AddRent.xaml.cs">
+	    <DependentUpon>AddRent.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Rent\MyRents.xaml.cs">
+	    <DependentUpon>MyRents.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -104,6 +110,9 @@
 	  <MauiXaml Update="Views\Car\CarDetails.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\Rent\AddRent.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\User\AddUser.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -111,6 +120,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\User\UserDetails.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Rent\MyRents.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\User\UsersList.xaml">
