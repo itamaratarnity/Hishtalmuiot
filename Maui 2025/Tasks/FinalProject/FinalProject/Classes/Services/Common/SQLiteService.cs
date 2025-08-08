@@ -79,13 +79,13 @@ public class SQLiteService : IDataService
     {
         try
         {
-            // Initialize the database if not already done
-            await database!.DeleteAllAsync<UserDto>();
-            await database!.DeleteAllAsync<CarDto>();
-            await database!.DeleteAllAsync<RentDto>();
 
-            // Load sample users
-            List<UserDto> users = new List<UserDto>()
+
+            // Insert sample users into the database
+            if (await database.Table<UserDto>().CountAsync() == 0)
+            {
+                // Load sample users
+                List<UserDto> users = new List<UserDto>()
             {
                 new UserDto()
                 {
@@ -112,15 +112,14 @@ public class SQLiteService : IDataService
                     UserId = "028734764",
                 }
             };
-
-            // Insert sample users into the database
-            if (await database.Table<UserDto>().CountAsync() == 0)
-            {
                 await database.InsertAllAsync(users);
             }
 
-            // Load sample cars
-            List<CarDto> cars = new List<CarDto>()
+            // Insert sample users into the database
+            if (await database.Table<CarDto>().CountAsync() == 0)
+            {
+                // Load sample cars
+                List<CarDto> cars = new List<CarDto>()
             {
                 new CarDto() {
                     Id = 1,
@@ -139,10 +138,6 @@ public class SQLiteService : IDataService
                     ImageBase64 = Classes.Common.Constants.TESLA_MODEL_3_URL
                 }
             };
-
-            // Insert sample users into the database
-            if (await database.Table<CarDto>().CountAsync() == 0)
-            {
                 await database.InsertAllAsync(cars);
             }
 
