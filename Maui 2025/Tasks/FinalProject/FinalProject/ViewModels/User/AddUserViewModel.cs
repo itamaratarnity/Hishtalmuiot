@@ -18,6 +18,7 @@ public class AddUserViewModel : ViewModelBase
     /// </summary>
     ICrud<User> service;
     #endregion
+
     #region Constructors
     /// <summary>
     /// Initializes a new instance of the <see cref="AddUserViewModel" /> class.
@@ -50,19 +51,25 @@ public class AddUserViewModel : ViewModelBase
         get => user.Phone;
         set { user.Phone = value; OnPropertyChanged(); }
     }
+
+    public string Password
+    {
+        get => user.Password;
+        set { user.Password = value; OnPropertyChanged(); }
+    }
     #endregion
 
     #region Commands
     public ICommand AddUserCommand { get; }
     #endregion
 
-
     #region (Async) Methods/Events (delegates)
     private async Task<bool> OnAddUser()
     {
         if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(Phone) ||
-            string.IsNullOrWhiteSpace(Email))
+            string.IsNullOrWhiteSpace(Email) ||
+           string.IsNullOrWhiteSpace(Password))
         {
             var mainPage = Application.Current?.Windows.FirstOrDefault()?.Page;
             if (mainPage != null)

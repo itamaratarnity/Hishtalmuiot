@@ -38,6 +38,16 @@
             </Border>
 
             <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
+                   Padding="10" StrokeShape="RoundRectangle 8">
+                <Entry Placeholder="סיסמא"
+                      Text="{Binding Password}"
+                      Keyboard="Text"
+                      FontSize="16"
+                      PlaceholderColor="#95A5A6"
+                      BackgroundColor="Transparent"/>
+            </Border>
+
+            <Border Stroke="#D0D0D0" StrokeThickness="1" BackgroundColor="White" 
                     Padding="10" StrokeShape="RoundRectangle 8">
                 <Entry Placeholder="מספר טלפון נייד"
                        Text="{Binding Phone}"
