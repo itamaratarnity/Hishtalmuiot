@@ -65,6 +65,9 @@
 	  <Compile Update="Views\Car\CarsList.xaml.cs">
 	    <DependentUpon>CarsList.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Views\Car\CarDetails.xaml.cs">
+	    <DependentUpon>CarDetails.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -89,7 +92,13 @@
 	  <MauiXaml Update="Resources\Styles\FontsIcons.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\Car\AddUser.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\Car\CarsList.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Car\CarDetails.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\User\AddUser.xaml">

@@ -26,5 +26,6 @@ public partial class AppShellAdmin : Shell
 
         //-- register routes for cars
         Routing.RegisterRoute("//CarsList", typeof(CarsList));
+        Routing.RegisterRoute("CarsList/AddCar", typeof(CarsList));
     }
 }

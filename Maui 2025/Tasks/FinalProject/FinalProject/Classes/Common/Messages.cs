@@ -41,5 +41,10 @@ public class Messages
     /// The user shell title
     /// </summary>
     public static readonly string UserShellTitle = "מנהל מערכת";
+    /// <summary>
+    /// The add car message
+    /// </summary>
+    public static readonly string AddCarMessage = "הוספת רכב להשכרה";
 
+    public static readonly string CarDetailsMessage = "עדכון רכב להשכרה";
 }

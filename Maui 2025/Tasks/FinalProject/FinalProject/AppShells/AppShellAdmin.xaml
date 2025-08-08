@@ -24,6 +24,13 @@
        ContentTemplate="{DataTemplate viewscar:CarsList}"
        Icon="view.png"
        Route="CarsList" />
+
+        <ShellContent
+            Title="הוסף קכב להשכרה"
+            ContentTemplate="{DataTemplate viewsuser:AddUser}"
+            Icon="add.png"
+            Route="AddCar" />
+
     </Tab>
     
     <Tab Title="שוכרים" Icon="home.png">

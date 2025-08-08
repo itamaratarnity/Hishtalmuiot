@@ -34,6 +34,8 @@ public static class BuilderHelperExtensions
 
         //-- views/pages of cars
         builder.Services.AddTransient<CarsList>();
+        builder.Services.AddTransient<CarDetails>();
+        builder.Services.AddTransient<AddCar>();
 
         //-- view/pages of app shell
         builder.Services.AddSingleton<AppShellUser>();
@@ -57,7 +59,8 @@ public static class BuilderHelperExtensions
 
         //-- cars view model
         builder.Services.AddTransient<CarsListViewModel>();
-
+        builder.Services.AddTransient<AddCarViewModel>();
+        builder.Services.AddTransient<CarDetailsViewModel>();
 
         //-- app shell view model
 
