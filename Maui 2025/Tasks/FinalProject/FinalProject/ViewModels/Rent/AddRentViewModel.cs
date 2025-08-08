@@ -2,6 +2,7 @@
 
 using FinalProject.Classes.Common;
 using FinalProject.Classes.Models;
+using FinalProject.Classes.Models.DataObjects;
 using FinalProject.Classes.Services.Common;
 using FinalProject.ViewModels.Common;
 using System.Windows.Input;
@@ -18,29 +19,30 @@ public class AddRentViewModel : ViewModelBase
     /// </summary>
     ICrud<Rent> _rentService;
     ICrud<Car> _carService;
+    ICrud<User> _userService;
     #endregion
     #region Constructors
     /// <summary>
     /// Initializes a new instance of the <see cref="_rentService" /> class.
     /// </summary>
-    /// <param name="service">The _rentService.</param>
-    public AddRentViewModel(ICrud<Rent> service, ICrud<Car> carService) : base(Messages.AddRentMessage)
+    public AddRentViewModel(ICrud<Rent> rentService, ICrud<Car> carService, ICrud<User> userService) : base(Messages.AddRentMessage)
     {
-        this._rentService = service;
+        this._rentService = rentService;
         this._carService = carService;
+        this._userService = userService;
         AddRentCommand = new Command(async () => await OnAddRent());
     }
     #endregion
 
     #region Properties
     private Rent Rent = new Rent();
-    
-    private string _carId = string.Empty;
 
-    public string CarId
+    private string _plateNumber = string.Empty;
+
+    public string PlateNumber
     {
-        get => _carId;
-        set { _carId = value; OnPropertyChanged(); }
+        get => _plateNumber;
+        set { _plateNumber = value; OnPropertyChanged(); }
     }
 
     #endregion
@@ -52,7 +54,7 @@ public class AddRentViewModel : ViewModelBase
     #region (Async) Methods/Events (delegates)
     private async Task<bool> OnAddRent()
     {
-        if (string.IsNullOrWhiteSpace(CarId))
+        if (string.IsNullOrWhiteSpace(PlateNumber))
         {
             var mainPage = Application.Current?.Windows.FirstOrDefault()?.Page;
             if (mainPage != null)
@@ -62,11 +64,22 @@ public class AddRentViewModel : ViewModelBase
             return false;
         }
         App app = (App)Application.Current!;
-        string userId = app.CurrentUser?.UserId ?? string.Empty;
+        string email = app.CurrentUser?.Email ?? string.Empty;
+        List<User> users = await _userService.All();
+        User? user = users.FirstOrDefault(u => u.Email == email);
+        if (user == null)
+        {
+            var mainPage = Application.Current?.Windows.FirstOrDefault()?.Page;
+            if (mainPage != null)
+            {
+                await mainPage.DisplayAlert("Validation", "User not found", "OK");
+            }
+            return false;
+        }
 
         // Check if the user is logged in
         List<Car> cars = await _carService.All();
-        Car? car = cars.FirstOrDefault(c => c.PlateNumber == CarId);
+        Car? car = cars.FirstOrDefault(c => c.PlateNumber == PlateNumber);
         if (car == null)
         {
             var mainPage = Application.Current?.Windows.FirstOrDefault()?.Page;
@@ -80,13 +93,17 @@ public class AddRentViewModel : ViewModelBase
         // Create a new Rent object
         this.Rent = new Rent()
         {
-            CarId = car.PlateNumber,
-            UserId = userId,
+            PlateNumber = car.PlateNumber,
+            UserEmail = user.Email,
             RentDate = DateTime.Now,
             ReturnDate = DateTime.Now.AddDays(1) // Example: Rent for 1 day
         };
 
-        await _rentService.Add(this.Rent);
+        // Convert Rent to RentDto
+        RentDto rentDto = new RentDto(this.Rent);
+
+        // Add the RentDto to the service
+        await _rentService.Add(rentDto);
         await Shell.Current.GoToAsync("//MyRents"); // Go back to previous page
         return true;
     }

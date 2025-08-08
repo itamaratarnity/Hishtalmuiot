@@ -29,20 +29,20 @@ namespace FinalProject.Classes.Models.Obsevables
 
         public string CarId
         {
-            get => rent!.CarId;
+            get => rent!.PlateNumber;
             set
             {
-                rent!.CarId = value;
+                rent!.PlateNumber = value;
                 OnPropertyChanged();
             }
         }
 
         public string UserId
         {
-            get => rent!.UserId;
+            get => rent!.UserEmail;
             set
             {
-                rent!.UserId = value;
+                rent!.UserEmail = value;
                 OnPropertyChanged();
             }
         }

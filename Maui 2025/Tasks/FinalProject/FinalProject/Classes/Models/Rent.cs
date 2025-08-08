@@ -4,8 +4,8 @@ namespace FinalProject.Classes.Models;
 public class Rent
 {
     #region Properties
-    public string UserId { get; set; } = string.Empty;
-    public string CarId { get; set; } = string.Empty;
+    public string UserEmail { get; set; } = string.Empty;
+    public string PlateNumber { get; set; } = string.Empty;
     public DateTime RentDate { get; set; } = DateTime.MinValue;
     public DateTime ReturnDate { get; set; } = DateTime.MinValue;
     #endregion
@@ -19,8 +19,8 @@ public class Rent
         if (rentDto == null)
             return;
 
-        this.UserId = rentDto.UserId;
-        this.CarId = rentDto.CarId;
+        this.UserEmail = rentDto.UserEmail;
+        this.PlateNumber = rentDto.PlateNumber;
         this.RentDate = rentDto.RentDate;
         this.ReturnDate = rentDto.ReturnDate;
     }

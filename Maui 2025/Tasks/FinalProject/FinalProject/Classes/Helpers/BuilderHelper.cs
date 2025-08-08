@@ -1,5 +1,6 @@
 ﻿using FinalProject.AppShells;
 using FinalProject.Classes.Models;
+using FinalProject.Classes.Models.DataObjects;
 using FinalProject.Classes.Services.Cars;
 using FinalProject.Classes.Services.Common;
 using FinalProject.Classes.Services.Rents;
@@ -86,9 +87,9 @@ public static class BuilderHelperExtensions
         builder.Services.AddSingleton<ICrud<User>, UserDataService>();
         builder.Services.AddSingleton<ICrud<Car>, CarsDataService>();
         builder.Services.AddSingleton<ICrud<Rent>, RentsDataService>();
+        builder.Services.AddSingleton<IFind<RentDto>, RendFindDataService>();
 
 
-        
         return builder;
     }
 }

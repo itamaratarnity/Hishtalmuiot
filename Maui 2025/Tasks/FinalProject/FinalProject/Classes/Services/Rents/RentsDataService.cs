@@ -164,16 +164,16 @@ namespace FinalProject.Classes.Services.Rents
         public async Task<bool> Update(Rent obj)
         {
             
-            RentDto RentDto = await this.service.GetConnection().Table<RentDto>().Where(u => u.UserId == obj.UserId && u.CarId == obj.CarId).FirstOrDefaultAsync();
+            RentDto RentDto = await this.service.GetConnection().Table<RentDto>().Where(u => u.UserEmail == obj.UserEmail && u.PlateNumber == obj.PlateNumber).FirstOrDefaultAsync();
             if (RentDto == null)
             {
-                Debug.WriteLine($"Rent with user {obj.UserId}, car: {obj.CarId} not found.");
+                Debug.WriteLine($"Rent with user {obj.UserEmail}, car: {obj.PlateNumber} not found.");
                 return false;
             }
 
             RentDto.ReturnDate = obj.RentDate;
-            RentDto.CarId = obj.CarId;
-            RentDto.UserId = obj.UserId;
+            RentDto.PlateNumber = obj.PlateNumber;
+            RentDto.UserEmail = obj.UserEmail;
 
             await this.service.GetConnection().UpdateAsync(RentDto);
             Rents.Remove(obj);

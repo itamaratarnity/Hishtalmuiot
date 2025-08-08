@@ -21,8 +21,8 @@ public class RentDto: Rent
 
         this.RentDate = rent.RentDate;
         this.ReturnDate = rent.ReturnDate;
-        this.UserId = rent.UserId;
-        this.CarId = rent.CarId;
+        this.UserEmail = rent.UserEmail;
+        this.PlateNumber = rent.PlateNumber;
     }
 
     public RentDto()

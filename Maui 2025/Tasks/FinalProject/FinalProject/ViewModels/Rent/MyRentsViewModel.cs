@@ -8,6 +8,7 @@ namespace FinalProject.ViewModels.Rent;
 using FinalProject.Classes.Common;
 using FinalProject.Classes.Helpers;
 using FinalProject.Classes.Models;
+using FinalProject.Classes.Models.DataObjects;
 using FinalProject.Classes.Models.Obsevables;
 using FinalProject.Classes.Services.Common;
 using FinalProject.ViewModels.Common;
@@ -27,6 +28,8 @@ public class MyRentsViewModel : ViewModelBase
     /// </summary>
     readonly ICrud<Rent> rentsService;
     readonly ICrud<Car> carsService;
+    readonly ICrud<User> usersService;
+    readonly IFind<RentDto> findDtoService;
 
     //-- list of user cars
     /// <summary>
@@ -72,17 +75,19 @@ public class MyRentsViewModel : ViewModelBase
     /// </summary>
     /// <param name="rentsService">The _rentService.</param>
     /// <param name="carsService">The carsService.</param>
-    public MyRentsViewModel(ICrud<Rent> rentsService, ICrud<Car> carsService) :
+    public MyRentsViewModel(ICrud<Rent> rentsService, ICrud<Car> carsService, ICrud<User> userService, IFind<RentDto> findDtoService) :
         base(Messages.MyCarsTitle)
     {
         // inject _rentService from dependency injection
         this.rentsService = rentsService;
         this.carsService = carsService;
+        this.usersService = userService;
+        this.findDtoService = findDtoService;
 
         // initialize commands
         LoadRents = new Command(async () => await OnLoadRents());
         DeleteRent = new Command<ObservableCar>(async (user) => await OnDeleteUserCarsCommand(user));
-        
+
         //-- load users from _rentService
         loadUserCarsTask = OnLoadRents();
     }
@@ -196,20 +201,28 @@ public class MyRentsViewModel : ViewModelBase
             List<Rent> _allRents = await rentsService.All();
             List<Car> _allCars = await carsService.All();
             App app = (App)Application.Current!;
-            List<Rent>  _myRents = _allRents.FindAll(r => r.UserId == app.CurrentUser!.UserId);
-            
+
+            string email = app.CurrentUser?.Email ?? string.Empty;
+            List<User> _allUsers = await usersService.All();
+            User? currentUser = _allUsers.FirstOrDefault(u => u.Email == email);
+            if (currentUser == null)
+            {
+                await Application.Current!.Windows[0].Page!.DisplayAlert("שגיאה", "משתמש לא נמצא", "אישור");
+                return;
+            }
+
+            List<Rent> _myRents = _allRents.FindAll(r => r.UserEmail == currentUser?.Email);
             List<Car> cars = new List<Car>();
             foreach (var car in _allCars)
             {
-                if (_myRents.Any(r => r.CarId == car.PlateNumber))
-                    cars.Add(car);  
+                if (_myRents.Count(r=>r.PlateNumber == car.PlateNumber) == 1)
+                    cars.Add(car);
             }
 
+            Cars.Clear();
             foreach (var car in cars)
-            {
-                if (Cars.Count(Users => Users.PlateNumber == car.PlateNumber) == 0)
-                    Cars.Add(new ObservableCar(car));
-            }
+                Cars.Add(new ObservableCar(car));
+
             IsBusy = false;
             HasError = false;
         }
@@ -239,11 +252,18 @@ public class MyRentsViewModel : ViewModelBase
 
             Rent rent = new Rent
             {
-                CarId = car.PlateNumber,
-                UserId = app!.CurrentUser.UserId
+                PlateNumber = car.PlateNumber,
+                UserEmail = app!.CurrentUser.Email
             };
 
-            bool success = await rentsService.Remove(rent);
+            RentDto? rentDto = await findDtoService.Find(r=>r.UserEmail == rent.UserEmail && r.PlateNumber == rent.PlateNumber);
+            if (rentDto == null)
+            {
+                await Application.Current!.Windows[0].Page!.DisplayAlert("שגיאה", "השכרה לא נמצאה", "אישור");
+                return;
+            }
+
+            bool success = await rentsService.Remove(rentDto);
             if (success)
                 Cars.Remove(car);
 
@@ -254,7 +274,7 @@ public class MyRentsViewModel : ViewModelBase
             IsBusy = false;
             Console.WriteLine($"Error deleting user cae, {ex.Message}");
         }
-      
+
     }
 
     #endregion
